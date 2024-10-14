@@ -30,7 +30,6 @@
         {
             this.components = new System.ComponentModel.Container();
             this.txtLocation = new System.Windows.Forms.TextBox();
-            this.RepotBinding = new System.Windows.Forms.BindingSource(this.components);
             this.tlpIssue = new System.Windows.Forms.TableLayoutPanel();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.btnCancel = new System.Windows.Forms.Button();
@@ -46,17 +45,14 @@
             this.btnAddDocs = new System.Windows.Forms.Button();
             this.lsbUtrls = new System.Windows.Forms.ListBox();
             this.prgTotalFIll = new System.Windows.Forms.ProgressBar();
+            this.storageHelperBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.urlBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.ofdSupDoc = new System.Windows.Forms.OpenFileDialog();
-            this.programBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.reportBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            ((System.ComponentModel.ISupportInitialize)(this.RepotBinding)).BeginInit();
             this.tlpIssue.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.categoryBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.storageHelperBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.urlBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.programBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.reportBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // txtLocation
@@ -68,10 +64,6 @@
             this.txtLocation.Size = new System.Drawing.Size(263, 63);
             this.txtLocation.TabIndex = 0;
             this.txtLocation.TextChanged += new System.EventHandler(this.txtLocation_TextChanged);
-            // 
-            // RepotBinding
-            // 
-            this.RepotBinding.DataSource = typeof(GovServices.Report);
             // 
             // tlpIssue
             // 
@@ -194,7 +186,10 @@
             // 
             this.cmbCategory.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
             this.cmbCategory.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            this.cmbCategory.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.categoryBindingSource, "Name", true));
+            this.cmbCategory.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.categoryBindingSource, "Name", true));
             this.cmbCategory.DataSource = this.categoryBindingSource;
+            this.cmbCategory.DisplayMember = "Name";
             this.cmbCategory.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(118, 72);
@@ -205,7 +200,7 @@
             // 
             // categoryBindingSource
             // 
-            this.categoryBindingSource.DataSource = typeof(GovServices.IsssueReport.Category);
+            this.categoryBindingSource.DataSource = typeof(GovServices.Models.Category);
             // 
             // label2
             // 
@@ -272,22 +267,13 @@
             this.prgTotalFIll.Size = new System.Drawing.Size(378, 23);
             this.prgTotalFIll.TabIndex = 1;
             // 
-            // urlBindingSource
+            // storageHelperBindingSource
             // 
-            this.urlBindingSource.DataMember = "Url";
-            this.urlBindingSource.DataSource = this.RepotBinding;
+            this.storageHelperBindingSource.DataSource = typeof(GovServices.StorageHelper);
             // 
             // ofdSupDoc
             // 
             this.ofdSupDoc.Multiselect = true;
-            // 
-            // programBindingSource
-            // 
-            this.programBindingSource.DataSource = typeof(GovServices.Program);
-            // 
-            // reportBindingSource
-            // 
-            this.reportBindingSource.DataSource = typeof(GovServices.Report);
             // 
             // IsssueReport
             // 
@@ -300,28 +286,23 @@
             this.MinimumSize = new System.Drawing.Size(400, 450);
             this.Name = "IsssueReport";
             this.Text = "ReportIssues";
-            ((System.ComponentModel.ISupportInitialize)(this.RepotBinding)).EndInit();
             this.tlpIssue.ResumeLayout(false);
             this.tlpIssue.PerformLayout();
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.categoryBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.storageHelperBindingSource)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.urlBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.programBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.reportBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
         }
 
         #endregion
-
-        private System.Windows.Forms.BindingSource RepotBinding;
         private System.Windows.Forms.TableLayoutPanel tlpIssue;
         private System.Windows.Forms.Label lblLocation;
         private System.Windows.Forms.Label lblCategory;
         private System.Windows.Forms.ComboBox cmbCategory;
-        private System.Windows.Forms.BindingSource categoryBindingSource;
         private System.Windows.Forms.Label label2;
         private System.Windows.Forms.Label label3;
         private System.Windows.Forms.Label label1;
@@ -333,10 +314,10 @@
         private System.Windows.Forms.TextBox txtLocation;
         private System.Windows.Forms.ListBox lsbUtrls;
         private System.Windows.Forms.BindingSource urlBindingSource;
-        private System.Windows.Forms.BindingSource programBindingSource;
-        private System.Windows.Forms.BindingSource reportBindingSource;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.Button btnCancel;
+        private System.Windows.Forms.BindingSource storageHelperBindingSource;
+        private System.Windows.Forms.BindingSource categoryBindingSource;
     }
 }
 

@@ -1,11 +1,13 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
 
-namespace GovServices
+namespace GovServices.Models
 {
     public class Report
     {
-        public static List<Report> UserReports = new List<Report>();
+        // TODO Remove
+        // TODO Add set file store
+        //public static List<Report> UserReports = new List<Report>();
 
         // Convert to Dict ID is KEy
         public int ReportID { get; set; }
@@ -21,6 +23,7 @@ namespace GovServices
         {
 
         }
+
         public Report(string location, string category, string description, List<string> url)
         {
             Location=location;
@@ -29,15 +32,23 @@ namespace GovServices
             Url=url;
         }
 
+        public Report(string[] array)
+        {
+            Location    = array[0];
+            Category    = array[1];
+            Description = array[2];
+            Url         = array[3].Split(';').ToList();
+        }
+
         public void AddReport()
         {
-            ReportID = UserReports.Count + 1;
-            UserReports.Add(this);
+            ReportID = StorageHelper.Reports.Count + 1;
+            StorageHelper.Reports.Add(this);
         }
 
         public static Report GetReport(int ID)
         {
-            return UserReports.Last();
+            return StorageHelper.Reports.Last();
             //return UserReports.Find(x => x.ReportID == ID);
         }
 

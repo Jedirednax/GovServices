@@ -2,22 +2,12 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
-
+using GovServices.Models;
 namespace GovServices
 {
     public partial class IsssueReport : Form
     {
         public static List<string> Uris = new List<string>();
-        public enum Category
-        {
-            None,
-            RoadsAndTransprt,
-            WaterAndSanitation,
-            ElectricityAndPower,
-            PoliceAndSafty,
-            Medical,
-            Law
-        }
 
         public static bool locPop = false;
         public static bool catPop = false;
@@ -28,7 +18,7 @@ namespace GovServices
         {
             //newReport = new Report();
             InitializeComponent();
-            cmbCategory.DataSource = Enum.GetValues(typeof(Category));
+            cmbCategory.DataSource = StorageHelper.categories.ToList();
         }
 
         private void txtLocation_TextChanged(object sender, System.EventArgs e)
@@ -48,8 +38,12 @@ namespace GovServices
 
         private void cmbCategory_SelectedIndexChanged(object sender, System.EventArgs e)
         {
+
             if(cmbCategory.SelectedIndex <= 0)
             {
+                StorageHelper.categories.Add(new Category(cmbCategory.SelectedText, "desc", 1));
+                cmbCategory.Refresh();
+
                 catPop = false;
                 isPop[1] = 0;
             }
@@ -161,20 +155,25 @@ namespace GovServices
         }
         private void emptyCon()
         {
-            txtLocation.Clear();
-            txtDexcription.Clear();
-            cmbCategory.SelectedIndex = 0;
-            lsbUtrls.Items.Clear();
-            locPop = false;
-            catPop = false;
-            descPop = false;
-            filPop = false;
-            isPop[0] =0;
-            isPop[1] =0;
-            isPop[2] =0;
-            isPop[3] =0;
-            prgTotalFIll.Value=isPop.Sum();
-            this.Close();
+            try
+            {
+
+                txtLocation.Clear();
+                txtDexcription.Clear();
+                cmbCategory.SelectedIndex = 0;
+                lsbUtrls.Items.Clear();
+                locPop = false;
+                catPop = false;
+                descPop = false;
+                filPop = false;
+                isPop[0] =0;
+                isPop[1] =0;
+                isPop[2] =0;
+                isPop[3] =0;
+                prgTotalFIll.Value=isPop.Sum();
+                this.Close();
+            }
+            catch { }
         }
     }
 }

@@ -49,3 +49,10 @@ ANd will not add the report.
 If the report has been added, a counter will go up. nad hte user will be prompted with the contents of
 the nrely entered report.
 They will then be returned to the main menu where they can add a new report or close the app.
+
+
+Function 2:
+
+Change LOG:
+Add Event
+Improved locla store
