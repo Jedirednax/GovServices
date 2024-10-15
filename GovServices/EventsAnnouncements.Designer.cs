@@ -49,7 +49,6 @@
             this.dtpEndDate = new System.Windows.Forms.DateTimePicker();
             this.lsbSearches = new System.Windows.Forms.ListBox();
             this.btnSerach = new System.Windows.Forms.Button();
-            this.btnClear = new System.Windows.Forms.Button();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.storageHelperBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.eventsAnnouncementsBindingSource = new System.Windows.Forms.BindingSource(this.components);
@@ -135,7 +134,7 @@
             this.dgvEvents.Location = new System.Drawing.Point(236, 3);
             this.dgvEvents.Name = "dgvEvents";
             this.dgvEvents.ReadOnly = true;
-            this.dgvEvents.Size = new System.Drawing.Size(593, 559);
+            this.dgvEvents.Size = new System.Drawing.Size(778, 559);
             this.dgvEvents.TabIndex = 6;
             // 
             // flowLayoutPanel1
@@ -147,7 +146,6 @@
             this.flowLayoutPanel1.Controls.Add(this.tableLayoutPanel1);
             this.flowLayoutPanel1.Controls.Add(this.lsbSearches);
             this.flowLayoutPanel1.Controls.Add(this.btnSerach);
-            this.flowLayoutPanel1.Controls.Add(this.btnClear);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(3, 3);
@@ -266,17 +264,6 @@
             this.btnSerach.UseVisualStyleBackColor = true;
             this.btnSerach.Click += new System.EventHandler(this.btnSerach_Click);
             // 
-            // btnClear
-            // 
-            this.btnClear.AutoSize = true;
-            this.btnClear.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.btnClear.Location = new System.Drawing.Point(3, 368);
-            this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(221, 78);
-            this.btnClear.TabIndex = 13;
-            this.btnClear.Text = "Clear";
-            this.btnClear.UseVisualStyleBackColor = true;
-            // 
             // tableLayoutPanel2
             // 
             this.tableLayoutPanel2.ColumnCount = 2;
@@ -289,7 +276,7 @@
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 1;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(784, 565);
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(1017, 565);
             this.tableLayoutPanel2.TabIndex = 13;
             // 
             // storageHelperBindingSource
@@ -305,7 +292,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.AutoSize = true;
-            this.ClientSize = new System.Drawing.Size(784, 565);
+            this.ClientSize = new System.Drawing.Size(1017, 565);
             this.Controls.Add(this.tableLayoutPanel2);
             this.Name = "EventsAnnouncements";
             this.Text = "EventsAnnouncements";
@@ -344,7 +331,6 @@
         private System.Windows.Forms.BindingSource eventsAnnouncementsBindingSource;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
-        private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.Button btnToday;
         private System.Windows.Forms.ListBox lsbSearches;
     }

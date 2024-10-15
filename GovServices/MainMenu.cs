@@ -63,6 +63,11 @@ namespace GovServices
         }
         private void btnNewEvent_Click(object sender, System.EventArgs e)
         {
+
+        }
+
+        private void btnNewEvent_Click_1(object sender, EventArgs e)
+        {
             try
             {
                 CreateEvent createEvent = new CreateEvent();

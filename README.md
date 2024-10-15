@@ -36,7 +36,7 @@ The app will preset a main menu to teh user with there options:
 + View Events
 + View Service Status
 
-At this point only Report Issues is functional. The other non functional Componetns will be disabled.
+
 
 Once the User selects a menu, a pop Form will request the required information.
 (Required) Location: In the from of a text box.
@@ -46,13 +46,23 @@ Once the User selects a menu, a pop Form will request the required information.
 
 If any information is missing or needed the user, will be prompted with a Messagin statign what is required.
 ANd will not add the report.
-If the report has been added, a counter will go up. nad hte user will be prompted with the contents of
+If the report has been added, a counter will go up. and the user will be prompted with the contents of
 the nrely entered report.
 They will then be returned to the main menu where they can add a new report or close the app.
 
 
-Function 2:
+THe user 
+can selct Events, THis will take them to the display page.
+Here the user can search by ticking hte dateboxes, and selecting acategory.
+(Acategory is required to search).
+This will then produce a popup showing the results from the search.
+
+
 
 Change LOG:
-Add Event
-Improved locla store
+Added option to add new Categories
+Added File handling
+Added EventAnouncment
+Added EventAnouncment Searching
+Added View Todays Event
+Added Search History

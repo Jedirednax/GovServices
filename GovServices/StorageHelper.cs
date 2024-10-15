@@ -157,6 +157,11 @@ namespace GovServices
                     LocalEvents recObj = new LocalEvents(record.Split(','));
                     Events.Add(recObj.ID, recObj);
                     categories.Add(recObj.Category);
+                    if(recObj.Date.Date == DateTime.Today)
+                    {
+
+                        todaysEvents.Enqueue(recObj);
+                    }
                     OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, recObj));
 
                 }
@@ -330,13 +335,13 @@ namespace GovServices
                 bool addEvent = true;
 
                 // Filter by start date if the start date filter is used
-                if(user.StartDateUsed && eve.Value.Date  < user.StartDate)
+                if(user.StartDateUsed && eve.Value.Date.Date  <= user.StartDate.Date)
                 {
                     addEvent = false;
                 }
 
                 // Filter by end date if the end date filter is used
-                if(user.EndDateUsed && eve.Value.Date > user.EndDate)
+                if(user.EndDateUsed && eve.Value.Date.Date >= user.EndDate.Date)
                 {
                     addEvent = false;
                 }

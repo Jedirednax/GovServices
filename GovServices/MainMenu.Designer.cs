@@ -214,6 +214,7 @@
             this.btnNewEvent.TabIndex = 12;
             this.btnNewEvent.Text = "new Event";
             this.btnNewEvent.UseVisualStyleBackColor = true;
+            this.btnNewEvent.Click += new System.EventHandler(this.btnNewEvent_Click_1);
             // 
             // MainMenu
             // 

@@ -28,7 +28,7 @@ namespace GovServices
                 newReport.Date = Convert.ToDateTime(dtpDate.Text);
 
                 StorageHelper.Instance.AddEvent(newReport);
-
+                this.Close();
             }
             catch
             {
