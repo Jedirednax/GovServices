@@ -29,236 +29,323 @@
         private void InitializeComponent()
         {
             this.components = new System.ComponentModel.Container();
-            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
-            this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
-            this.tableLayoutPanel4 = new System.Windows.Forms.TableLayoutPanel();
-            this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
-            this.dtpEndDate = new System.Windows.Forms.DateTimePicker();
-            this.lblStartDate = new System.Windows.Forms.Label();
-            this.lblEndDate = new System.Windows.Forms.Label();
-            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+            this.datesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.reportsDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.eventsDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.categoriesDataGridViewTextBoxColumn = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BottomToolStripPanel = new System.Windows.Forms.ToolStripPanel();
+            this.TopToolStripPanel = new System.Windows.Forms.ToolStripPanel();
+            this.RightToolStripPanel = new System.Windows.Forms.ToolStripPanel();
+            this.LeftToolStripPanel = new System.Windows.Forms.ToolStripPanel();
+            this.ContentPanel = new System.Windows.Forms.ToolStripContentPanel();
+            this.dgvEvents = new System.Windows.Forms.DataGridView();
+            this.flowLayoutPanel1 = new System.Windows.Forms.FlowLayoutPanel();
+            this.btnToday = new System.Windows.Forms.Button();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
-            this.lblCategory = new System.Windows.Forms.Label();
-            this.btnSearch = new System.Windows.Forms.Button();
-            this.btnNewEvent = new System.Windows.Forms.Button();
-            this.lsbEvents = new System.Windows.Forms.ListBox();
-            this.localEventsBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
+            this.chbStartDate = new System.Windows.Forms.CheckBox();
+            this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
+            this.chbEndDate = new System.Windows.Forms.CheckBox();
+            this.dtpEndDate = new System.Windows.Forms.DateTimePicker();
+            this.lsbSearches = new System.Windows.Forms.ListBox();
+            this.btnSerach = new System.Windows.Forms.Button();
+            this.btnClear = new System.Windows.Forms.Button();
+            this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.storageHelperBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.serviceRequestBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.eventsAnnouncementsBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            ((System.ComponentModel.ISupportInitialize)(this.dgvEvents)).BeginInit();
+            this.flowLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
-            this.tableLayoutPanel4.SuspendLayout();
-            this.tableLayoutPanel3.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.localEventsBindingSource)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.storageHelperBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.serviceRequestBindingSource)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.eventsAnnouncementsBindingSource)).BeginInit();
             this.SuspendLayout();
+            // 
+            // datesDataGridViewTextBoxColumn
+            // 
+            this.datesDataGridViewTextBoxColumn.DataPropertyName = "Dates";
+            this.datesDataGridViewTextBoxColumn.HeaderText = "Dates";
+            this.datesDataGridViewTextBoxColumn.Name = "datesDataGridViewTextBoxColumn";
+            this.datesDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // reportsDataGridViewTextBoxColumn
+            // 
+            this.reportsDataGridViewTextBoxColumn.DataPropertyName = "Reports";
+            this.reportsDataGridViewTextBoxColumn.HeaderText = "Reports";
+            this.reportsDataGridViewTextBoxColumn.Name = "reportsDataGridViewTextBoxColumn";
+            this.reportsDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // eventsDataGridViewTextBoxColumn
+            // 
+            this.eventsDataGridViewTextBoxColumn.DataPropertyName = "Events";
+            this.eventsDataGridViewTextBoxColumn.HeaderText = "Events";
+            this.eventsDataGridViewTextBoxColumn.Name = "eventsDataGridViewTextBoxColumn";
+            this.eventsDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // categoriesDataGridViewTextBoxColumn
+            // 
+            this.categoriesDataGridViewTextBoxColumn.DataPropertyName = "Categories";
+            this.categoriesDataGridViewTextBoxColumn.HeaderText = "Categories";
+            this.categoriesDataGridViewTextBoxColumn.Name = "categoriesDataGridViewTextBoxColumn";
+            this.categoriesDataGridViewTextBoxColumn.ReadOnly = true;
+            // 
+            // BottomToolStripPanel
+            // 
+            this.BottomToolStripPanel.Location = new System.Drawing.Point(0, 0);
+            this.BottomToolStripPanel.Name = "BottomToolStripPanel";
+            this.BottomToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            this.BottomToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            this.BottomToolStripPanel.Size = new System.Drawing.Size(0, 0);
+            // 
+            // TopToolStripPanel
+            // 
+            this.TopToolStripPanel.Location = new System.Drawing.Point(0, 0);
+            this.TopToolStripPanel.Name = "TopToolStripPanel";
+            this.TopToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            this.TopToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            this.TopToolStripPanel.Size = new System.Drawing.Size(0, 0);
+            // 
+            // RightToolStripPanel
+            // 
+            this.RightToolStripPanel.Location = new System.Drawing.Point(0, 0);
+            this.RightToolStripPanel.Name = "RightToolStripPanel";
+            this.RightToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            this.RightToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            this.RightToolStripPanel.Size = new System.Drawing.Size(0, 0);
+            // 
+            // LeftToolStripPanel
+            // 
+            this.LeftToolStripPanel.Location = new System.Drawing.Point(0, 0);
+            this.LeftToolStripPanel.Name = "LeftToolStripPanel";
+            this.LeftToolStripPanel.Orientation = System.Windows.Forms.Orientation.Horizontal;
+            this.LeftToolStripPanel.RowMargin = new System.Windows.Forms.Padding(3, 0, 0, 0);
+            this.LeftToolStripPanel.Size = new System.Drawing.Size(0, 0);
+            // 
+            // ContentPanel
+            // 
+            this.ContentPanel.Size = new System.Drawing.Size(200, 100);
+            // 
+            // dgvEvents
+            // 
+            this.dgvEvents.AllowUserToAddRows = false;
+            this.dgvEvents.AllowUserToDeleteRows = false;
+            this.dgvEvents.AutoGenerateColumns = global::GovServices.Properties.Settings.Default.autoCol;
+            this.dgvEvents.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvEvents.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dgvEvents.Location = new System.Drawing.Point(236, 3);
+            this.dgvEvents.Name = "dgvEvents";
+            this.dgvEvents.ReadOnly = true;
+            this.dgvEvents.Size = new System.Drawing.Size(593, 559);
+            this.dgvEvents.TabIndex = 6;
+            // 
+            // flowLayoutPanel1
+            // 
+            this.flowLayoutPanel1.AutoSize = true;
+            this.flowLayoutPanel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
+            this.flowLayoutPanel1.Controls.Add(this.btnToday);
+            this.flowLayoutPanel1.Controls.Add(this.cmbCategory);
+            this.flowLayoutPanel1.Controls.Add(this.tableLayoutPanel1);
+            this.flowLayoutPanel1.Controls.Add(this.lsbSearches);
+            this.flowLayoutPanel1.Controls.Add(this.btnSerach);
+            this.flowLayoutPanel1.Controls.Add(this.btnClear);
+            this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
+            this.flowLayoutPanel1.Location = new System.Drawing.Point(3, 3);
+            this.flowLayoutPanel1.MinimumSize = new System.Drawing.Size(100, 200);
+            this.flowLayoutPanel1.Name = "flowLayoutPanel1";
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(227, 559);
+            this.flowLayoutPanel1.TabIndex = 6;
+            this.flowLayoutPanel1.WrapContents = false;
+            // 
+            // btnToday
+            // 
+            this.btnToday.Location = new System.Drawing.Point(3, 3);
+            this.btnToday.Name = "btnToday";
+            this.btnToday.Size = new System.Drawing.Size(208, 23);
+            this.btnToday.TabIndex = 15;
+            this.btnToday.Text = "Show Todays Events";
+            this.btnToday.UseVisualStyleBackColor = true;
+            this.btnToday.Click += new System.EventHandler(this.btnToday_Click);
+            // 
+            // cmbCategory
+            // 
+            this.cmbCategory.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Append;
+            this.cmbCategory.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            this.cmbCategory.DisplayMember = "Categories";
+            this.cmbCategory.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.cmbCategory.FormattingEnabled = true;
+            this.cmbCategory.Location = new System.Drawing.Point(3, 32);
+            this.cmbCategory.Name = "cmbCategory";
+            this.cmbCategory.Size = new System.Drawing.Size(221, 21);
+            this.cmbCategory.TabIndex = 8;
+            this.cmbCategory.ValueMember = "Categories";
             // 
             // tableLayoutPanel1
             // 
+            this.tableLayoutPanel1.AutoSize = true;
+            this.tableLayoutPanel1.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink;
             this.tableLayoutPanel1.ColumnCount = 1;
             this.tableLayoutPanel1.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel1.Controls.Add(this.tableLayoutPanel2, 0, 0);
-            this.tableLayoutPanel1.Controls.Add(this.btnNewEvent, 0, 2);
-            this.tableLayoutPanel1.Controls.Add(this.lsbEvents, 0, 1);
-            this.tableLayoutPanel1.Location = new System.Drawing.Point(12, 12);
+            this.tableLayoutPanel1.Controls.Add(this.chbStartDate, 0, 0);
+            this.tableLayoutPanel1.Controls.Add(this.dtpStartDate, 0, 1);
+            this.tableLayoutPanel1.Controls.Add(this.chbEndDate, 0, 2);
+            this.tableLayoutPanel1.Controls.Add(this.dtpEndDate, 0, 3);
+            this.tableLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel1.Location = new System.Drawing.Point(3, 59);
             this.tableLayoutPanel1.Name = "tableLayoutPanel1";
-            this.tableLayoutPanel1.RowCount = 3;
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 80F));
-            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 10F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(776, 426);
-            this.tableLayoutPanel1.TabIndex = 0;
+            this.tableLayoutPanel1.RowCount = 5;
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
+            this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(221, 118);
+            this.tableLayoutPanel1.TabIndex = 12;
             // 
-            // tableLayoutPanel2
+            // chbStartDate
             // 
-            this.tableLayoutPanel2.ColumnCount = 3;
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45.45454F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 45.45454F));
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 9.090909F));
-            this.tableLayoutPanel2.Controls.Add(this.tableLayoutPanel4, 1, 0);
-            this.tableLayoutPanel2.Controls.Add(this.tableLayoutPanel3, 0, 0);
-            this.tableLayoutPanel2.Controls.Add(this.btnSearch, 2, 0);
-            this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel2.Location = new System.Drawing.Point(0, 0);
-            this.tableLayoutPanel2.Margin = new System.Windows.Forms.Padding(0);
-            this.tableLayoutPanel2.Name = "tableLayoutPanel2";
-            this.tableLayoutPanel2.RowCount = 1;
-            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel2.Size = new System.Drawing.Size(776, 42);
-            this.tableLayoutPanel2.TabIndex = 0;
-            // 
-            // tableLayoutPanel4
-            // 
-            this.tableLayoutPanel4.ColumnCount = 4;
-            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel4.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 25F));
-            this.tableLayoutPanel4.Controls.Add(this.dtpStartDate, 1, 0);
-            this.tableLayoutPanel4.Controls.Add(this.dtpEndDate, 3, 0);
-            this.tableLayoutPanel4.Controls.Add(this.lblStartDate, 0, 0);
-            this.tableLayoutPanel4.Controls.Add(this.lblEndDate, 2, 0);
-            this.tableLayoutPanel4.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel4.Location = new System.Drawing.Point(355, 3);
-            this.tableLayoutPanel4.Name = "tableLayoutPanel4";
-            this.tableLayoutPanel4.RowCount = 1;
-            this.tableLayoutPanel4.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel4.Size = new System.Drawing.Size(346, 36);
-            this.tableLayoutPanel4.TabIndex = 0;
+            this.chbStartDate.AutoSize = true;
+            this.chbStartDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.chbStartDate.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.chbStartDate.Location = new System.Drawing.Point(3, 3);
+            this.chbStartDate.Name = "chbStartDate";
+            this.chbStartDate.Size = new System.Drawing.Size(215, 17);
+            this.chbStartDate.TabIndex = 1;
+            this.chbStartDate.Text = "Start Date";
+            this.chbStartDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.chbStartDate.UseVisualStyleBackColor = true;
+            this.chbStartDate.CheckedChanged += new System.EventHandler(this.chbStartDate_CheckedChanged);
             // 
             // dtpStartDate
             // 
             this.dtpStartDate.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dtpStartDate.Location = new System.Drawing.Point(89, 3);
+            this.dtpStartDate.Location = new System.Drawing.Point(3, 26);
             this.dtpStartDate.Name = "dtpStartDate";
-            this.dtpStartDate.Size = new System.Drawing.Size(80, 20);
-            this.dtpStartDate.TabIndex = 0;
+            this.dtpStartDate.Size = new System.Drawing.Size(215, 20);
+            this.dtpStartDate.TabIndex = 4;
+            // 
+            // chbEndDate
+            // 
+            this.chbEndDate.AutoSize = true;
+            this.chbEndDate.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Center;
+            this.chbEndDate.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.chbEndDate.Location = new System.Drawing.Point(3, 52);
+            this.chbEndDate.Name = "chbEndDate";
+            this.chbEndDate.Size = new System.Drawing.Size(215, 17);
+            this.chbEndDate.TabIndex = 2;
+            this.chbEndDate.Text = "EndDate";
+            this.chbEndDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
+            this.chbEndDate.UseVisualStyleBackColor = true;
+            this.chbEndDate.CheckedChanged += new System.EventHandler(this.chbEndDate_CheckedChanged);
             // 
             // dtpEndDate
             // 
             this.dtpEndDate.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dtpEndDate.Location = new System.Drawing.Point(261, 3);
+            this.dtpEndDate.Location = new System.Drawing.Point(3, 75);
             this.dtpEndDate.Name = "dtpEndDate";
-            this.dtpEndDate.Size = new System.Drawing.Size(82, 20);
-            this.dtpEndDate.TabIndex = 1;
+            this.dtpEndDate.Size = new System.Drawing.Size(215, 20);
+            this.dtpEndDate.TabIndex = 5;
             // 
-            // lblStartDate
+            // lsbSearches
             // 
-            this.lblStartDate.AutoSize = true;
-            this.lblStartDate.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblStartDate.Location = new System.Drawing.Point(3, 0);
-            this.lblStartDate.Name = "lblStartDate";
-            this.lblStartDate.Size = new System.Drawing.Size(80, 36);
-            this.lblStartDate.TabIndex = 2;
-            this.lblStartDate.Text = "StartDate";
+            this.lsbSearches.FormattingEnabled = true;
+            this.lsbSearches.Location = new System.Drawing.Point(3, 183);
+            this.lsbSearches.Name = "lsbSearches";
+            this.lsbSearches.Size = new System.Drawing.Size(221, 95);
+            this.lsbSearches.TabIndex = 16;
             // 
-            // lblEndDate
+            // btnSerach
             // 
-            this.lblEndDate.AutoSize = true;
-            this.lblEndDate.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblEndDate.Location = new System.Drawing.Point(175, 0);
-            this.lblEndDate.Name = "lblEndDate";
-            this.lblEndDate.Size = new System.Drawing.Size(80, 36);
-            this.lblEndDate.TabIndex = 3;
-            this.lblEndDate.Text = "EndDate";
+            this.btnSerach.AutoSize = true;
+            this.btnSerach.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.btnSerach.Location = new System.Drawing.Point(3, 284);
+            this.btnSerach.Name = "btnSerach";
+            this.btnSerach.Size = new System.Drawing.Size(221, 78);
+            this.btnSerach.TabIndex = 3;
+            this.btnSerach.Text = "Filter";
+            this.btnSerach.UseVisualStyleBackColor = true;
+            this.btnSerach.Click += new System.EventHandler(this.btnSerach_Click);
             // 
-            // tableLayoutPanel3
+            // btnClear
             // 
-            this.tableLayoutPanel3.ColumnCount = 2;
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel3.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
-            this.tableLayoutPanel3.Controls.Add(this.cmbCategory, 1, 0);
-            this.tableLayoutPanel3.Controls.Add(this.lblCategory, 0, 0);
-            this.tableLayoutPanel3.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.tableLayoutPanel3.Location = new System.Drawing.Point(3, 3);
-            this.tableLayoutPanel3.Name = "tableLayoutPanel3";
-            this.tableLayoutPanel3.RowCount = 1;
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
-            this.tableLayoutPanel3.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 36F));
-            this.tableLayoutPanel3.Size = new System.Drawing.Size(346, 36);
-            this.tableLayoutPanel3.TabIndex = 0;
+            this.btnClear.AutoSize = true;
+            this.btnClear.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.btnClear.Location = new System.Drawing.Point(3, 368);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(221, 78);
+            this.btnClear.TabIndex = 13;
+            this.btnClear.Text = "Clear";
+            this.btnClear.UseVisualStyleBackColor = true;
             // 
-            // cmbCategory
+            // tableLayoutPanel2
             // 
-            this.cmbCategory.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.cmbCategory.FormattingEnabled = true;
-            this.cmbCategory.Location = new System.Drawing.Point(176, 3);
-            this.cmbCategory.Name = "cmbCategory";
-            this.cmbCategory.Size = new System.Drawing.Size(167, 21);
-            this.cmbCategory.TabIndex = 0;
-            // 
-            // lblCategory
-            // 
-            this.lblCategory.AutoSize = true;
-            this.lblCategory.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lblCategory.Location = new System.Drawing.Point(3, 0);
-            this.lblCategory.Name = "lblCategory";
-            this.lblCategory.Size = new System.Drawing.Size(167, 36);
-            this.lblCategory.TabIndex = 1;
-            this.lblCategory.Text = "Category";
-            // 
-            // btnSearch
-            // 
-            this.btnSearch.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnSearch.Location = new System.Drawing.Point(707, 3);
-            this.btnSearch.Name = "btnSearch";
-            this.btnSearch.Size = new System.Drawing.Size(66, 36);
-            this.btnSearch.TabIndex = 1;
-            this.btnSearch.Text = "Search";
-            this.btnSearch.UseVisualStyleBackColor = true;
-            // 
-            // btnNewEvent
-            // 
-            this.btnNewEvent.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.btnNewEvent.Location = new System.Drawing.Point(3, 385);
-            this.btnNewEvent.Name = "btnNewEvent";
-            this.btnNewEvent.Size = new System.Drawing.Size(770, 38);
-            this.btnNewEvent.TabIndex = 2;
-            this.btnNewEvent.Text = "New Event";
-            this.btnNewEvent.UseVisualStyleBackColor = true;
-            this.btnNewEvent.Click += new System.EventHandler(this.btnNewEvent_Click);
-            // 
-            // lsbEvents
-            // 
-            this.lsbEvents.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.localEventsBindingSource, "ID", true));
-            this.lsbEvents.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.lsbEvents.FormattingEnabled = true;
-            this.lsbEvents.Location = new System.Drawing.Point(3, 45);
-            this.lsbEvents.Name = "lsbEvents";
-            this.lsbEvents.Size = new System.Drawing.Size(770, 334);
-            this.lsbEvents.TabIndex = 3;
-            // 
-            // localEventsBindingSource
-            // 
-            this.localEventsBindingSource.DataSource = typeof(GovServices.Models.LocalEvents);
+            this.tableLayoutPanel2.ColumnCount = 2;
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tableLayoutPanel2.Controls.Add(this.dgvEvents, 1, 0);
+            this.tableLayoutPanel2.Controls.Add(this.flowLayoutPanel1, 0, 0);
+            this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.tableLayoutPanel2.Location = new System.Drawing.Point(0, 0);
+            this.tableLayoutPanel2.Name = "tableLayoutPanel2";
+            this.tableLayoutPanel2.RowCount = 1;
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
+            this.tableLayoutPanel2.Size = new System.Drawing.Size(784, 565);
+            this.tableLayoutPanel2.TabIndex = 13;
             // 
             // storageHelperBindingSource
             // 
             this.storageHelperBindingSource.DataSource = typeof(GovServices.StorageHelper);
             // 
-            // serviceRequestBindingSource
+            // eventsAnnouncementsBindingSource
             // 
-            this.serviceRequestBindingSource.DataSource = typeof(GovServices.Models.ServiceRequest);
+            this.eventsAnnouncementsBindingSource.DataSource = typeof(GovServices.EventsAnnouncements);
             // 
             // EventsAnnouncements
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.tableLayoutPanel1);
+            this.AutoSize = true;
+            this.ClientSize = new System.Drawing.Size(784, 565);
+            this.Controls.Add(this.tableLayoutPanel2);
             this.Name = "EventsAnnouncements";
             this.Text = "EventsAnnouncements";
+            ((System.ComponentModel.ISupportInitialize)(this.dgvEvents)).EndInit();
+            this.flowLayoutPanel1.ResumeLayout(false);
+            this.flowLayoutPanel1.PerformLayout();
             this.tableLayoutPanel1.ResumeLayout(false);
+            this.tableLayoutPanel1.PerformLayout();
             this.tableLayoutPanel2.ResumeLayout(false);
-            this.tableLayoutPanel4.ResumeLayout(false);
-            this.tableLayoutPanel4.PerformLayout();
-            this.tableLayoutPanel3.ResumeLayout(false);
-            this.tableLayoutPanel3.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.localEventsBindingSource)).EndInit();
+            this.tableLayoutPanel2.PerformLayout();
             ((System.ComponentModel.ISupportInitialize)(this.storageHelperBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.serviceRequestBindingSource)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.eventsAnnouncementsBindingSource)).EndInit();
             this.ResumeLayout(false);
 
         }
 
         #endregion
-
+        private System.Windows.Forms.DataGridViewTextBoxColumn datesDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn reportsDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn eventsDataGridViewTextBoxColumn;
+        private System.Windows.Forms.DataGridViewTextBoxColumn categoriesDataGridViewTextBoxColumn;
+        private System.Windows.Forms.BindingSource storageHelperBindingSource;
+        private System.Windows.Forms.ToolStripPanel BottomToolStripPanel;
+        private System.Windows.Forms.ToolStripPanel TopToolStripPanel;
+        private System.Windows.Forms.ToolStripPanel RightToolStripPanel;
+        private System.Windows.Forms.ToolStripPanel LeftToolStripPanel;
+        private System.Windows.Forms.ToolStripContentPanel ContentPanel;
+        private System.Windows.Forms.DataGridView dgvEvents;
+        private System.Windows.Forms.FlowLayoutPanel flowLayoutPanel1;
+        private System.Windows.Forms.Button btnSerach;
+        private System.Windows.Forms.CheckBox chbEndDate;
+        private System.Windows.Forms.DateTimePicker dtpEndDate;
+        private System.Windows.Forms.CheckBox chbStartDate;
+        private System.Windows.Forms.DateTimePicker dtpStartDate;
+        private System.Windows.Forms.ComboBox cmbCategory;
+        private System.Windows.Forms.BindingSource eventsAnnouncementsBindingSource;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
-        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel4;
-        private System.Windows.Forms.DateTimePicker dtpStartDate;
-        private System.Windows.Forms.DateTimePicker dtpEndDate;
-        private System.Windows.Forms.Label lblStartDate;
-        private System.Windows.Forms.Label lblEndDate;
-        private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
-        private System.Windows.Forms.ComboBox cmbCategory;
-        private System.Windows.Forms.Label lblCategory;
-        private System.Windows.Forms.Button btnSearch;
-        private System.Windows.Forms.Button btnNewEvent;
-        private System.Windows.Forms.ListBox lsbEvents;
-        private System.Windows.Forms.BindingSource storageHelperBindingSource;
-        private System.Windows.Forms.BindingSource serviceRequestBindingSource;
-        private System.Windows.Forms.BindingSource localEventsBindingSource;
+        private System.Windows.Forms.Button btnClear;
+        private System.Windows.Forms.Button btnToday;
+        private System.Windows.Forms.ListBox lsbSearches;
     }
 }

@@ -36,11 +36,13 @@
             this.lblTitle = new System.Windows.Forms.Label();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.btnView = new System.Windows.Forms.Button();
-            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
-            this.label2 = new System.Windows.Forms.Label();
-            this.lblReportNumber = new System.Windows.Forms.Label();
-            this.lblNumber = new System.Windows.Forms.Label();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
+            this.btnNewCate = new System.Windows.Forms.Button();
+            this.lblNumber = new System.Windows.Forms.Label();
+            this.lblReportNumber = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.tableLayoutPanel3 = new System.Windows.Forms.TableLayoutPanel();
+            this.btnNewEvent = new System.Windows.Forms.Button();
             this.tableLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
             this.tableLayoutPanel3.SuspendLayout();
@@ -120,15 +122,19 @@
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
             this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 50F));
+            this.tableLayoutPanel2.Controls.Add(this.btnNewEvent, 2, 1);
             this.tableLayoutPanel2.Controls.Add(this.tableLayoutPanel1, 1, 0);
             this.tableLayoutPanel2.Controls.Add(this.btnView, 1, 1);
             this.tableLayoutPanel2.Controls.Add(this.tableLayoutPanel3, 2, 0);
+            this.tableLayoutPanel2.Controls.Add(this.btnNewCate, 0, 1);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
             this.tableLayoutPanel2.Location = new System.Drawing.Point(0, 128);
             this.tableLayoutPanel2.Name = "tableLayoutPanel2";
             this.tableLayoutPanel2.RowCount = 2;
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Percent, 100F));
             this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 38F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
+            this.tableLayoutPanel2.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
             this.tableLayoutPanel2.Size = new System.Drawing.Size(695, 377);
             this.tableLayoutPanel2.TabIndex = 5;
             // 
@@ -142,6 +148,44 @@
             this.btnView.Text = "Show Entered Reports";
             this.btnView.UseVisualStyleBackColor = true;
             this.btnView.Click += new System.EventHandler(this.btnView_Click);
+            // 
+            // btnNewCate
+            // 
+            this.btnNewCate.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnNewCate.Location = new System.Drawing.Point(3, 342);
+            this.btnNewCate.Name = "btnNewCate";
+            this.btnNewCate.Size = new System.Drawing.Size(206, 32);
+            this.btnNewCate.TabIndex = 11;
+            this.btnNewCate.Text = "AddCategory";
+            this.btnNewCate.UseVisualStyleBackColor = true;
+            this.btnNewCate.Click += new System.EventHandler(this.btnNewCate_Click);
+            // 
+            // lblNumber
+            // 
+            this.lblNumber.AutoSize = true;
+            this.lblNumber.Location = new System.Drawing.Point(103, 50);
+            this.lblNumber.Name = "lblNumber";
+            this.lblNumber.Size = new System.Drawing.Size(0, 13);
+            this.lblNumber.TabIndex = 8;
+            // 
+            // lblReportNumber
+            // 
+            this.lblReportNumber.AutoSize = true;
+            this.lblReportNumber.Location = new System.Drawing.Point(3, 50);
+            this.lblReportNumber.Name = "lblReportNumber";
+            this.lblReportNumber.Size = new System.Drawing.Size(59, 26);
+            this.lblReportNumber.TabIndex = 7;
+            this.lblReportNumber.Text = "Number of Reports";
+            this.lblReportNumber.Click += new System.EventHandler(this.lblReportNumber_Click);
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Location = new System.Drawing.Point(3, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(91, 26);
+            this.label2.TabIndex = 8;
+            this.label2.Text = "Current Wait time IS forever";
             // 
             // tableLayoutPanel3
             // 
@@ -159,32 +203,17 @@
             this.tableLayoutPanel3.Size = new System.Drawing.Size(200, 100);
             this.tableLayoutPanel3.TabIndex = 9;
             // 
-            // label2
+            // btnNewEvent
             // 
-            this.label2.AutoSize = true;
-            this.label2.Location = new System.Drawing.Point(3, 0);
-            this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(91, 26);
-            this.label2.TabIndex = 8;
-            this.label2.Text = "Current Wait time IS forever";
-            // 
-            // lblReportNumber
-            // 
-            this.lblReportNumber.AutoSize = true;
-            this.lblReportNumber.Location = new System.Drawing.Point(3, 50);
-            this.lblReportNumber.Name = "lblReportNumber";
-            this.lblReportNumber.Size = new System.Drawing.Size(59, 26);
-            this.lblReportNumber.TabIndex = 7;
-            this.lblReportNumber.Text = "Number of Reports";
-            this.lblReportNumber.Click += new System.EventHandler(this.lblReportNumber_Click);
-            // 
-            // lblNumber
-            // 
-            this.lblNumber.AutoSize = true;
-            this.lblNumber.Location = new System.Drawing.Point(103, 50);
-            this.lblNumber.Name = "lblNumber";
-            this.lblNumber.Size = new System.Drawing.Size(0, 13);
-            this.lblNumber.TabIndex = 8;
+            this.btnNewEvent.AutoSize = true;
+            this.btnNewEvent.DialogResult = System.Windows.Forms.DialogResult.OK;
+            this.btnNewEvent.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.btnNewEvent.Location = new System.Drawing.Point(486, 342);
+            this.btnNewEvent.Name = "btnNewEvent";
+            this.btnNewEvent.Size = new System.Drawing.Size(206, 32);
+            this.btnNewEvent.TabIndex = 12;
+            this.btnNewEvent.Text = "new Event";
+            this.btnNewEvent.UseVisualStyleBackColor = true;
             // 
             // MainMenu
             // 
@@ -197,6 +226,7 @@
             this.Text = "MainMenu";
             this.tableLayoutPanel1.ResumeLayout(false);
             this.tableLayoutPanel2.ResumeLayout(false);
+            this.tableLayoutPanel2.PerformLayout();
             this.tableLayoutPanel3.ResumeLayout(false);
             this.tableLayoutPanel3.PerformLayout();
             this.ResumeLayout(false);
@@ -214,9 +244,11 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.ToolTip toolTip1;
         private System.Windows.Forms.Button btnView;
-        private System.Windows.Forms.Label lblReportNumber;
-        private System.Windows.Forms.Label lblNumber;
+        private System.Windows.Forms.Button btnNewCate;
+        private System.Windows.Forms.Button btnNewEvent;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel3;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.Label lblReportNumber;
+        private System.Windows.Forms.Label lblNumber;
     }
 }

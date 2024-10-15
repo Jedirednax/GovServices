@@ -38,21 +38,15 @@
             this.lblLocation = new System.Windows.Forms.Label();
             this.lblCategory = new System.Windows.Forms.Label();
             this.cmbCategory = new System.Windows.Forms.ComboBox();
-            this.categoryBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.label2 = new System.Windows.Forms.Label();
             this.label3 = new System.Windows.Forms.Label();
             this.txtDexcription = new System.Windows.Forms.RichTextBox();
             this.btnAddDocs = new System.Windows.Forms.Button();
             this.lsbUtrls = new System.Windows.Forms.ListBox();
             this.prgTotalFIll = new System.Windows.Forms.ProgressBar();
-            this.storageHelperBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.urlBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.ofdSupDoc = new System.Windows.Forms.OpenFileDialog();
             this.tlpIssue.SuspendLayout();
             this.tableLayoutPanel2.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.categoryBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.storageHelperBindingSource)).BeginInit();
-            ((System.ComponentModel.ISupportInitialize)(this.urlBindingSource)).BeginInit();
             this.SuspendLayout();
             // 
             // txtLocation
@@ -186,10 +180,6 @@
             // 
             this.cmbCategory.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
             this.cmbCategory.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.cmbCategory.DataBindings.Add(new System.Windows.Forms.Binding("Text", this.categoryBindingSource, "Name", true));
-            this.cmbCategory.DataBindings.Add(new System.Windows.Forms.Binding("SelectedValue", this.categoryBindingSource, "Name", true));
-            this.cmbCategory.DataSource = this.categoryBindingSource;
-            this.cmbCategory.DisplayMember = "Name";
             this.cmbCategory.Dock = System.Windows.Forms.DockStyle.Fill;
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(118, 72);
@@ -197,10 +187,6 @@
             this.cmbCategory.Size = new System.Drawing.Size(263, 21);
             this.cmbCategory.TabIndex = 1;
             this.cmbCategory.SelectedIndexChanged += new System.EventHandler(this.cmbCategory_SelectedIndexChanged);
-            // 
-            // categoryBindingSource
-            // 
-            this.categoryBindingSource.DataSource = typeof(GovServices.Models.Category);
             // 
             // label2
             // 
@@ -267,10 +253,6 @@
             this.prgTotalFIll.Size = new System.Drawing.Size(378, 23);
             this.prgTotalFIll.TabIndex = 1;
             // 
-            // storageHelperBindingSource
-            // 
-            this.storageHelperBindingSource.DataSource = typeof(GovServices.StorageHelper);
-            // 
             // ofdSupDoc
             // 
             this.ofdSupDoc.Multiselect = true;
@@ -290,9 +272,6 @@
             this.tlpIssue.PerformLayout();
             this.tableLayoutPanel2.ResumeLayout(false);
             this.tableLayoutPanel2.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.categoryBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.storageHelperBindingSource)).EndInit();
-            ((System.ComponentModel.ISupportInitialize)(this.urlBindingSource)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -313,11 +292,8 @@
         private System.Windows.Forms.OpenFileDialog ofdSupDoc;
         private System.Windows.Forms.TextBox txtLocation;
         private System.Windows.Forms.ListBox lsbUtrls;
-        private System.Windows.Forms.BindingSource urlBindingSource;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.Button btnCancel;
-        private System.Windows.Forms.BindingSource storageHelperBindingSource;
-        private System.Windows.Forms.BindingSource categoryBindingSource;
     }
 }
 

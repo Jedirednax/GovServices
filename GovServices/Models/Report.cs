@@ -1,5 +1,7 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
 
 namespace GovServices.Models
 {
@@ -10,13 +12,13 @@ namespace GovServices.Models
         //public static List<Report> UserReports = new List<Report>();
 
         // Convert to Dict ID is KEy
-        public int ReportID { get; set; }
+        public Guid ReportID { get; set; }
         public string Location { get; set; }
         public string Category { get; set; }
         public string Description { get; set; }
 
         // TODO add Document
-        public List<string> Url { get; set; }
+        public Dictionary<Guid, string> Url { get; set; } = new Dictionary<Guid, string>();
         //public File
 
         public Report()
@@ -24,46 +26,101 @@ namespace GovServices.Models
 
         }
 
-        public Report(string location, string category, string description, List<string> url)
+        public Report(string location, string category, string description)
         {
+            //ReportID = Guid.NewGuid();
             Location=location;
             Category=category;
             Description=description;
-            Url=url;
+        }
+
+        public Report(Guid reportId, string location, string category, string description)
+        {
+            ReportID = reportId;
+            Location=location;
+            Category=category;
+            Description=description;
         }
 
         public Report(string[] array)
         {
-            Location    = array[0];
-            Category    = array[1];
-            Description = array[2];
-            Url         = array[3].Split(';').ToList();
+            Debug.WriteLine(array[0]);
+            Debug.WriteLine(array[1]);
+            Debug.WriteLine(array[2]);
+            Debug.WriteLine(array[3]);
+            Debug.WriteLine(array[4]);
+            try
+            {
+                ReportID = Guid.Parse(array[0]);
+            }
+            catch
+            {
+                Guid rep;
+                Guid.TryParse(array[0], out rep);
+                ReportID = rep;
+            }
+            Location    = array[1];
+            Category    = array[2];
+            Description = array[3];
+            if(array.Length >= 3)
+            {
+                foreach(string item in array[4].Split(';'))
+                {
+                    string[] splItem = item.Split(':');
+                    Url.Add(Guid.Parse(splItem[0]), splItem[1]);
+                }
+            }
         }
 
         public void AddReport()
         {
-            ReportID = StorageHelper.Reports.Count + 1;
-            StorageHelper.Reports.Add(this);
+            //"00000000-0000-0000-0000-000000000000"
+            Debug.WriteLine(ReportID);
+            if(ReportID == Guid.Empty)
+            {
+                ReportID = Guid.NewGuid();
+            }
+            Debug.WriteLine(ReportID);
+            StorageHelper.Instance.Reports.Add(ReportID, this);
+            StorageHelper.Instance.AddReport(this);
         }
 
-        public static Report GetReport(int ID)
+        public static Report GetReport(Guid ID)
         {
-            return StorageHelper.Reports.Last();
+            return StorageHelper.Instance.Reports[ID];
             //return UserReports.Find(x => x.ReportID == ID);
+        }
+
+        public void Addfiles(List<string> urls)
+        {
+            if(ReportID != Guid.Empty)
+            {
+                ReportID = Guid.NewGuid();
+            }
+            foreach(string item in urls)
+            {
+                Guid docUnq = Guid.NewGuid();
+                Url.Add(docUnq, Path.GetFileName(item));
+                //Url.Add(docUnq, StorageHelper.Instance.AddDocument(ReportID, docUnq, item));
+            }
         }
 
         public override string ToString()
         {
             string Urls = "";
-            foreach(string report in Url)
+            if(Url != null)
             {
-                Urls += report + "\n";
+                foreach(KeyValuePair<Guid, string> report in Url)
+                {
+                    Urls += $"{report.Key}:{report.Value};";
+                }
             }
             return
-                $"Location:     {Location}\n" +
-                $"Category:     {Category}\n" +
-                $"Description:  {Description}\n" +
-                $"FileName:     {Urls}\n";
+                $"{ReportID}," +
+                $"{Location}," +
+                $"{Category}," +
+                $"{Description}," +
+                $"{Urls}";
         }
     }
 }

@@ -1,26 +1,104 @@
-﻿using System.Diagnostics;
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Linq;
 using System.Windows.Forms;
+using GovServices.Models;
 
 namespace GovServices
 {
     public partial class EventsAnnouncements : Form
     {
+        //public static Queue<UserSearch> userSearches = new Queue<UserSearch>();
         public EventsAnnouncements()
         {
             InitializeComponent();
-            StorageHelper.GetLocalEvents();
+            dgvEvents.DataSource = StorageHelper.Instance.Events.Values.ToList();
 
-            foreach(object item in StorageHelper.Events)
+            //dgvEvents.DataSource = StorageHelper.Instance.Events.ToList();
+
+            cmbCategory.DataSource = StorageHelper.Instance.Categories.ToList();
+        }
+
+        private void btnSerach_Click(object sender, System.EventArgs e)
+        {
+            UserSearch search = new UserSearch();
+
+            if(cmbCategory.SelectedIndex >= 1)
             {
-                Debug.WriteLine(item, "form");
-                lsbEvents.Items.Add(item);
+                search.category = cmbCategory.Text;
+                search.categoryUsed = true;
+            }
+            if(chbStartDate.Checked)
+            {
+                search.StartDate = Convert.ToDateTime(dtpStartDate.Value);
+                Debug.WriteLine(dtpStartDate.Value);
+
+                search.StartDateUsed = true;
+                Debug.WriteLine(search.StartDate);
+            }
+            if(chbEndDate.Checked)
+            {
+                search.EndDate = Convert.ToDateTime(dtpEndDate.Value);
+                Debug.WriteLine(dtpEndDate.Value);
+                search.EndDateUsed = true;
+                Debug.WriteLine(search.EndDate);
+            }
+
+            lsbSearches.Items.Add(search);
+
+            ICollection<KeyValuePair<int, LocalEvents>> res = StorageHelper.Instance.SearchEvents(search,cmbCategory.Text);
+
+            if(res != null && res.Count > 0)
+            {
+                string resString = "";
+                foreach(KeyValuePair<int, LocalEvents> item in res)
+                {
+
+                    resString += item.Value.ToString();
+                }
+                MessageBox.Show(resString);
+            }
+            else
+            {
+                MessageBox.Show("No events found matching the criteria.");
+            }
+
+            this.Refresh();
+        }
+
+        private void chbStartDate_CheckedChanged(object sender, System.EventArgs e)
+        {
+            if(chbStartDate.Checked)
+            {
+                dtpStartDate.Enabled = true;
+            }
+            else
+            {
+                dtpStartDate.Enabled = false;
             }
         }
 
-        private void btnNewEvent_Click(object sender, System.EventArgs e)
+        private void chbEndDate_CheckedChanged(object sender, System.EventArgs e)
         {
-            CreateEvent createEvent = new CreateEvent();
-            createEvent.ShowDialog();
+            if(chbEndDate.Checked)
+            {
+                dtpEndDate.Enabled = true;
+            }
+            else
+            {
+                dtpEndDate.Enabled = false;
+            }
+        }
+
+        private void btnToday_Click(object sender, EventArgs e)
+        {
+            string response = "";
+            while(StorageHelper.Instance.TodaysEvents.Count > 0)
+            {
+                response += StorageHelper.Instance.TodaysEvents.Dequeue().ToString() + "\n";
+            }
+            MessageBox.Show(response);
         }
     }
 }

@@ -34,5 +34,17 @@ namespace GovServices.Properties {
                 this["Test"] = value;
             }
         }
+        
+        [global::System.Configuration.UserScopedSettingAttribute()]
+        [global::System.Diagnostics.DebuggerNonUserCodeAttribute()]
+        [global::System.Configuration.DefaultSettingValueAttribute("True")]
+        public bool autoCol {
+            get {
+                return ((bool)(this["autoCol"]));
+            }
+            set {
+                this["autoCol"] = value;
+            }
+        }
     }
 }

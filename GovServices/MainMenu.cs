@@ -7,24 +7,23 @@ namespace GovServices
     {
         public MainMenu()
         {
-            StorageHelper.DirCreator();
             InitializeComponent();
-            lblNumber.Text = StorageHelper.Reports.Count.ToString();
-            StorageHelper.GetCat();
+            lblNumber.Text = StorageHelper.Instance.Reports.Count.ToString();
+
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
             IsssueReport ReportForm = new IsssueReport();
             ReportForm.ShowDialog();
-            lblNumber.Text = StorageHelper.Reports.Count.ToString();
+            lblNumber.Text = StorageHelper.Instance.Reports.Count.ToString();
         }
 
         private void button2_Click(object sender, EventArgs e)
         {
             EventsAnnouncements EventForms = new EventsAnnouncements();
+
             EventForms.ShowDialog();
-            //MessageBox.Show("This feature is currently unavlible please check back at a later time");
         }
 
         private void btnService_Click(object sender, EventArgs e)
@@ -32,12 +31,13 @@ namespace GovServices
             MessageBox.Show("This feature is currently unavlible please check back at a later time");
         }
 
+        // TODO Add dedicted DisplayPage
         private void btnView_Click(object sender, EventArgs e)
         {
             string reports = "";
-            foreach(Report item in StorageHelper.Reports)
+            foreach(System.Collections.Generic.KeyValuePair<Guid, Report> item in StorageHelper.Instance.Reports)
             {
-                reports += item.ToString();
+                reports += item.ToString() + "\n";
             }
             MessageBox.Show(reports);
         }
@@ -45,6 +45,35 @@ namespace GovServices
         private void lblReportNumber_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void bntAdminPage_Click(object sender, EventArgs e)
+        {
+            AdminPage adminPage = new AdminPage();
+            adminPage.ShowDialog();
+
+        }
+
+        private void btnNewCate_Click(object sender, EventArgs e)
+        {
+
+            //MessageBox.Show("This feature is currently unavlible please check back at a later time");
+            AddCategoryForm category = new AddCategoryForm();
+            category.ShowDialog();
+        }
+        private void btnNewEvent_Click(object sender, System.EventArgs e)
+        {
+            try
+            {
+                CreateEvent createEvent = new CreateEvent();
+                createEvent.ShowDialog();
+                //dgvEvents.DataSource = StorageHelper.Instance.Events.Values.ToList();
+            }
+            catch(Exception ex)
+            {
+                MessageBox.Show("An error occurred while creating a new event: " + ex.Message);
+                this.Update();
+            }
         }
     }
 }

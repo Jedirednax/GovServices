@@ -18,7 +18,7 @@ namespace GovServices
         {
             //newReport = new Report();
             InitializeComponent();
-            cmbCategory.DataSource = StorageHelper.categories.ToList();
+            cmbCategory.DataSource = StorageHelper.Instance.Categories.ToList();
         }
 
         private void txtLocation_TextChanged(object sender, System.EventArgs e)
@@ -41,8 +41,6 @@ namespace GovServices
 
             if(cmbCategory.SelectedIndex <= 0)
             {
-                StorageHelper.categories.Add(new Category(cmbCategory.SelectedText, "desc", 1));
-                cmbCategory.Refresh();
 
                 catPop = false;
                 isPop[1] = 0;
@@ -106,6 +104,7 @@ namespace GovServices
             if(locPop && descPop && catPop)
             {
                 Report newReport =new Report();
+                newReport.ReportID = Guid.NewGuid();
                 newReport.Location    = txtLocation.Text;
                 newReport.Description = txtDexcription.Text;
                 newReport.Category    = cmbCategory.Text;
@@ -114,7 +113,7 @@ namespace GovServices
                     if(MessageBox.Show("You have not added a Document Continue", "Empty Fields", MessageBoxButtons.OKCancel) == DialogResult.OK)
                     {
 
-                        newReport.Url = lsbUtrls.Items.OfType<string>().ToList();
+                        newReport.Addfiles(lsbUtrls.Items.OfType<string>().ToList());
                         newReport.AddReport();
 
                         MessageBox.Show(newReport.ToString());
@@ -124,7 +123,7 @@ namespace GovServices
                     else
                     {
 
-                        newReport.Url = lsbUtrls.Items.OfType<string>().ToList();
+                        newReport.Addfiles(lsbUtrls.Items.OfType<string>().ToList());
                         newReport.AddReport();
 
                         MessageBox.Show(newReport.ToString());
@@ -134,8 +133,9 @@ namespace GovServices
                 }
                 else
                 {
-                    newReport.Url = lsbUtrls.Items.OfType<string>().ToList();
+                    newReport.Addfiles(lsbUtrls.Items.OfType<string>().ToList());
                     newReport.AddReport();
+                    //newReport.Addfiles(lsbUtrls.Items.OfType<string>().ToList());
 
                     MessageBox.Show(newReport.ToString());
                     emptyCon();
