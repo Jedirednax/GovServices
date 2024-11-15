@@ -13,6 +13,10 @@ namespace GovServices
         public EventsAnnouncements()
         {
             InitializeComponent();
+            chbStartDate.Checked = false;
+            chbEndDate.Checked = false;
+            dtpEndDate.Enabled = false;
+            dtpStartDate.Enabled = false;
             dgvEvents.DataSource = StorageHelper.Instance.Events.Values.ToList();
 
             //dgvEvents.DataSource = StorageHelper.Instance.Events.ToList();
@@ -46,11 +50,21 @@ namespace GovServices
             }
 
             lsbSearches.Items.Add(search);
-
+            StorageHelper.Instance.AddSearch(search);
             ICollection<KeyValuePair<int, LocalEvents>> res = StorageHelper.Instance.SearchEvents(search,cmbCategory.Text);
 
             if(res != null && res.Count > 0)
             {
+                try
+                {
+                    List<LocalEvents> newRes = new List<LocalEvents>();
+                    foreach(KeyValuePair<int, LocalEvents> i in res)
+                    {
+                        newRes.Add(i.Value);
+                    }
+                    dgvEvents.DataSource = newRes;
+                }
+                catch { }
                 string resString = "";
                 foreach(KeyValuePair<int, LocalEvents> item in res)
                 {
@@ -99,6 +113,32 @@ namespace GovServices
                 response += StorageHelper.Instance.TodaysEvents.Dequeue().ToString() + "\n";
             }
             MessageBox.Show(response);
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void cmbCategory_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            chbStartDate.Checked = false;
+            chbEndDate.Checked = false;
+            dtpEndDate.Enabled = false;
+            dtpStartDate.Enabled = false;
+            cmbCategory.SelectedIndex = 0;
+            dgvEvents.DataSource = StorageHelper.Instance.Events.Values.ToList();
+
+        }
+
+        private void lsbSearches_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

@@ -59,10 +59,35 @@ This will then produce a popup showing the results from the search.
 
 
 
-Change LOG:
-Added option to add new Categories
-Added File handling
-Added EventAnouncment
-Added EventAnouncment Searching
-Added View Todays Event
-Added Search History
+Change LOG 1.1:
+ + Added option to add new Categories
+ + Added File handling
+ + Added EventAnouncment
+ + Added EventAnouncment Searching
+ + Added View Todays Event
+ + Added Search History
+
+Change Log 1.2:
+ + Added Service Report
+ + Added BinarySerach Tree
+
+FeedBackCHangeLog
+ + Created new storgage Helper
+ + update data structures used for Handlonig reports
+ + Fixed missing search Feature
+
+
+TODO
++ Service REquest
++ BinaryTree to store ServiceRequest
++ + Service REquest Status
+  + Title
+  + Date
+  + type
+  + location
+  + GUID
+
+
+  Implimintation Report
++ Complition Report
++ Recomendation Report

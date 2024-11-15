@@ -28,7 +28,9 @@ namespace GovServices
 
         private void btnService_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("This feature is currently unavlible please check back at a later time");
+            ServiceRequestForm ServiceRequestForm = new ServiceRequestForm();
+            ServiceRequestForm.ShowDialog();
+            //MessageBox.Show("This feature is currently unavlible please check back at a later time");
         }
 
         // TODO Add dedicted DisplayPage

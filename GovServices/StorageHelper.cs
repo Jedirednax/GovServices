@@ -116,32 +116,40 @@ namespace GovServices
 
         public void DirCreator()
         {
-            FileStream fileCreator = null;
-            if(!Directory.Exists(Files))
+            try
             {
-                DirectoryInfo dirCre = Directory.CreateDirectory(Files);
-                AddCategory(new Category("None", 1));
-                AddCategory(new Category("Medical", 1));
-                AddCategory(new Category("PoliceAndSafty", 1));
-                AddCategory(new Category("WaterAndSanitation", 1));
-                AddCategory(new Category("ElectricityAndPower", 1));
-                AddCategory(new Category("RoadsAndTransprt", 1));
-                AddCategory(new Category("Law", 1));
-                categories = new HashSet<Category>();
 
-                fileCreator = File.Create(Path.Combine(Files, dateFile));
-                fileCreator = File.Create(Path.Combine(Files, searFile));
-                fileCreator.Close();
-            }
-
-            if(!Directory.Exists(Recoreds))
-            {
-                Directory.CreateDirectory(Recoreds);
-                foreach(string file in requiredFiles)
+                FileStream fileCreator = null;
+                if(!Directory.Exists(Files))
                 {
-                    fileCreator =  File.Create(Path.Combine(Recoreds, file));
+                    DirectoryInfo dirCre = Directory.CreateDirectory(Files);
+                    AddCategory(new Category("None", 1));
+                    AddCategory(new Category("Medical", 1));
+                    AddCategory(new Category("PoliceAndSafty", 1));
+                    AddCategory(new Category("WaterAndSanitation", 1));
+                    AddCategory(new Category("ElectricityAndPower", 1));
+                    AddCategory(new Category("RoadsAndTransprt", 1));
+                    AddCategory(new Category("Law", 1));
+                    categories = new HashSet<Category>();
+
+                    fileCreator = File.Create(Path.Combine(Files, dateFile));
+                    fileCreator = File.Create(Path.Combine(Files, searFile));
                     fileCreator.Close();
                 }
+
+                if(!Directory.Exists(Recoreds))
+                {
+                    Directory.CreateDirectory(Recoreds);
+                    foreach(string file in requiredFiles)
+                    {
+                        fileCreator =  File.Create(Path.Combine(Recoreds, file));
+                        fileCreator.Close();
+                    }
+                }
+            }
+            catch(Exception ex)
+            {
+                Debug.WriteLine(ex);
             }
         }
 
@@ -210,6 +218,11 @@ namespace GovServices
             OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, item));
         }
 
+        private void SearchHistory()
+        {
+
+        }
+
         public void GetSearch()
         {
             string path = Path.Combine(Recoreds, searFile);
@@ -228,14 +241,75 @@ namespace GovServices
 
         public void AddSearch(UserSearch item)
         {
+            Queue<UserSearch> tempQueue = new Queue<UserSearch>();
             string path = Path.Combine(Recoreds, searFile);
-            using(StreamWriter writer = File.AppendText(path))
+            using(StreamReader reader = new StreamReader(path))
             {
-                writer.WriteLine(item.ToString());
+                while(!reader.EndOfStream)
+                {
+                    string record = reader.ReadLine();
+                    UserSearch obdate = new UserSearch(record.Split(','));
+                    tempQueue.Enqueue(obdate);
+                    //OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, obdate));
+                }
+                reader.Close();
+            }
+
+            if(tempQueue.Count >= 100)
+            {
+                while(tempQueue.Count >= 100)
+                {
+                    tempQueue.Dequeue();
+                }
+            }
+
+            tempQueue.Enqueue(item);
+            path = Path.Combine(Recoreds, searFile);
+            using(StreamWriter writer = new StreamWriter(path))
+            {
+                while(tempQueue.Count > 0)
+                {
+                    writer.WriteLine(tempQueue.Dequeue());
+                }
                 writer.Close();
             }
             OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, item));
         }
+        /*
+                public List<UserSearch> Recomended()
+                {
+                    List<UserSearch> tempQueue = new List<UserSearch>();
+                    string path = Path.Combine(Recoreds, searFile);
+                    using(StreamReader reader = new StreamReader(path))
+                    {
+                        while(!reader.EndOfStream)
+                        {
+                            string record = reader.ReadLine();
+                            UserSearch obdate = new UserSearch(record.Split(','));
+                            tempQueue.Add(obdate);
+                            //OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, obdate));
+                        }
+                        reader.Close();
+                    }
+                    List<UserSearch> recs = new List<UserSearch>();
+                    foreach(var cat in categories)
+                    {
+                        var t = tempQueue.Where(x => x.category == cat.Name);
+                        t.Count();
+                        cat.Priority = t.Count();
+                        var y = t.Aggregate();
+                    }
+                }
+                private DateTime getStart(List<UserSearch> searches)
+                {
+                    List<DateTime> start = new List<DateTime>();
+                    foreach(var search in searches)
+                    {
+                        start.Add( search.StartDate);
+                    }
+                    return  ;
+                }
+        */
         #region Constants
         public void GetCategory()
         {
@@ -282,16 +356,21 @@ namespace GovServices
 
         public void GetDateRange()
         {
-            using(StreamReader reader = new StreamReader(Path.Combine(Files, dateFile)))
+            try
             {
-                while(!reader.EndOfStream)
+
+                using(StreamReader reader = new StreamReader(Path.Combine(Files, dateFile)))
                 {
-                    string[] cell = reader.ReadLine().Split(new[] { ',' });
-                    DateTime row = Convert.ToDateTime(cell[0]);
-                    Dates.Add(row);
+                    while(!reader.EndOfStream)
+                    {
+                        string[] cell = reader.ReadLine().Split(new[] { ',' });
+                        DateTime row = Convert.ToDateTime(cell[0]);
+                        Dates.Add(row);
+                    }
+                    reader.Close();
                 }
-                reader.Close();
             }
+            catch { }
         }
 
         public void AddDate()

@@ -67,7 +67,7 @@ namespace GovServices.Models
                 foreach(string item in array[4].Split(';'))
                 {
                     string[] splItem = item.Split(':');
-                    Url.Add(Guid.Parse(splItem[0]), splItem[1]);
+                    //Url.Add(Guid.Parse(splItem[0]), splItem[1]);
                 }
             }
         }

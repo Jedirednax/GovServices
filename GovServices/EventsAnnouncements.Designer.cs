@@ -52,6 +52,8 @@
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.storageHelperBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.eventsAnnouncementsBindingSource = new System.Windows.Forms.BindingSource(this.components);
+            this.btnClear = new System.Windows.Forms.Button();
+            this.lsbRec = new System.Windows.Forms.ListBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEvents)).BeginInit();
             this.flowLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -144,8 +146,10 @@
             this.flowLayoutPanel1.Controls.Add(this.btnToday);
             this.flowLayoutPanel1.Controls.Add(this.cmbCategory);
             this.flowLayoutPanel1.Controls.Add(this.tableLayoutPanel1);
-            this.flowLayoutPanel1.Controls.Add(this.lsbSearches);
+            this.flowLayoutPanel1.Controls.Add(this.lsbRec);
             this.flowLayoutPanel1.Controls.Add(this.btnSerach);
+            this.flowLayoutPanel1.Controls.Add(this.btnClear);
+            this.flowLayoutPanel1.Controls.Add(this.lsbSearches);
             this.flowLayoutPanel1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.flowLayoutPanel1.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this.flowLayoutPanel1.Location = new System.Drawing.Point(3, 3);
@@ -177,6 +181,7 @@
             this.cmbCategory.Size = new System.Drawing.Size(221, 21);
             this.cmbCategory.TabIndex = 8;
             this.cmbCategory.ValueMember = "Categories";
+            this.cmbCategory.SelectedIndexChanged += new System.EventHandler(this.cmbCategory_SelectedIndexChanged);
             // 
             // tableLayoutPanel1
             // 
@@ -247,10 +252,11 @@
             // lsbSearches
             // 
             this.lsbSearches.FormattingEnabled = true;
-            this.lsbSearches.Location = new System.Drawing.Point(3, 183);
+            this.lsbSearches.Location = new System.Drawing.Point(3, 452);
             this.lsbSearches.Name = "lsbSearches";
             this.lsbSearches.Size = new System.Drawing.Size(221, 95);
             this.lsbSearches.TabIndex = 16;
+            this.lsbSearches.SelectedIndexChanged += new System.EventHandler(this.lsbSearches_SelectedIndexChanged);
             // 
             // btnSerach
             // 
@@ -286,6 +292,26 @@
             // eventsAnnouncementsBindingSource
             // 
             this.eventsAnnouncementsBindingSource.DataSource = typeof(GovServices.EventsAnnouncements);
+            // 
+            // btnClear
+            // 
+            this.btnClear.AutoSize = true;
+            this.btnClear.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.btnClear.Location = new System.Drawing.Point(3, 368);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(221, 78);
+            this.btnClear.TabIndex = 17;
+            this.btnClear.Text = "Clear";
+            this.btnClear.UseVisualStyleBackColor = true;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
+            // 
+            // lsbRec
+            // 
+            this.lsbRec.FormattingEnabled = true;
+            this.lsbRec.Location = new System.Drawing.Point(3, 183);
+            this.lsbRec.Name = "lsbRec";
+            this.lsbRec.Size = new System.Drawing.Size(221, 95);
+            this.lsbRec.TabIndex = 18;
             // 
             // EventsAnnouncements
             // 
@@ -333,5 +359,7 @@
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel2;
         private System.Windows.Forms.Button btnToday;
         private System.Windows.Forms.ListBox lsbSearches;
+        private System.Windows.Forms.Button btnClear;
+        private System.Windows.Forms.ListBox lsbRec;
     }
 }

@@ -10,10 +10,10 @@ namespace GovServices
         public string category { get; set; }
 
         public bool EndDateUsed { get; set; }
-        public DateTime EndDate { get; set; } = DateTime.Now;
+        public DateTime EndDate { get; set; } = DateTime.MaxValue;
 
         public bool StartDateUsed { get; set; }
-        public DateTime StartDate { get; set; } = DateTime.Now;
+        public DateTime StartDate { get; set; } = DateTime.MinValue;
 
         public UserSearch(bool categoryUsed, string category, bool endDateUsed, DateTime endDate, bool startDateUsed, DateTime startDate)
         {
@@ -38,11 +38,11 @@ namespace GovServices
         {
             return
 
-                   //$"{categoryUsed}," +
+                   $"{categoryUsed}," +
                    $"{category?.ToString()}, " +
-                   // $"{EndDateUsed}, " +
+                    $"{EndDateUsed}, " +
                    $"{EndDate.ToString()}, " +
-                   //$"{StartDateUsed}, " +
+                   $"{StartDateUsed}, " +
                    $"{StartDate.ToString()}";
         }
     }
