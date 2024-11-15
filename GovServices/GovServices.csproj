@@ -171,6 +171,7 @@
       <DependentUpon>IsssueReport.cs</DependentUpon>
     </Compile>
     <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\Graph.cs" />
     <Compile Include="Models\LocalEvents.cs" />
     <Compile Include="MainMenu.cs">
       <SubType>Form</SubType>
@@ -178,7 +179,7 @@
     <Compile Include="MainMenu.Designer.cs">
       <DependentUpon>MainMenu.cs</DependentUpon>
     </Compile>
-    <Compile Include="Models\Node.cs" />
+    <Compile Include="Models\TreeNode.cs" />
     <Compile Include="Models\ServiceRequest.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />

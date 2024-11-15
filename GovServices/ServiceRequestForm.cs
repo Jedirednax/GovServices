@@ -18,5 +18,18 @@ namespace GovServices
             this.dataGridView1.DataSource = test;
 
         }
+
+        private void button1_Click(object sender, System.EventArgs e)
+        {
+
+        }
+
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+            var t = e.RowIndex;
+            var g = dataGridView1.Rows[e.RowIndex];
+            var y = g.DataBoundItem;
+
+        }
     }
 }

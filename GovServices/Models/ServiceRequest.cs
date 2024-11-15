@@ -4,6 +4,7 @@ using TreeNode;
 
 namespace GovServices.Models
 {
+
     public class ServiceRequest : IComparable
     {
         public Guid ServiceID { get; set; }
@@ -17,7 +18,7 @@ namespace GovServices.Models
 
         public Dictionary<Guid, string> Dependendinceies { get; set; }
 
-        public Node<ServiceRequest> TestData()
+        public TreeNode<ServiceRequest> TestData()
         {
             // Create example service requests
             // Generate unique IDs for dependencies
@@ -157,7 +158,7 @@ namespace GovServices.Models
                 Dependendinceies = new Dictionary<Guid, string>()
             }
         };
-            Node<ServiceRequest> node = new Node<ServiceRequest>();
+            TreeNode<ServiceRequest> node = new TreeNode<ServiceRequest>();
             foreach(ServiceRequest sr in serviceRequests)
             {
                 node.Insert(sr);

@@ -2,11 +2,11 @@
 
 namespace TreeNode
 {
-    public class Node<T> where T : IComparable
+    public class TreeNode<T> where T : IComparable
     {
         private T data;
-        private Node<T> left = null;
-        private Node<T> right = null;
+        private TreeNode<T> left = null;
+        private TreeNode<T> right = null;
 
         public T Data
         {
@@ -19,7 +19,7 @@ namespace TreeNode
                 data=value;
             }
         }
-        public Node<T> Left
+        public TreeNode<T> Left
         {
             get
             {
@@ -30,7 +30,7 @@ namespace TreeNode
                 left = value;
             }
         }
-        public Node<T> Right
+        public TreeNode<T> Right
         {
             get
             {
@@ -43,17 +43,17 @@ namespace TreeNode
             }
         }
 
-        public Node()
+        public TreeNode()
         {
             Data = default;
         }
 
-        public Node(T data)
+        public TreeNode(T data)
         {
             Data = data;
         }
 
-        public Node(Node<T> root)
+        public TreeNode(TreeNode<T> root)
         {
             Data = root.Data;
             Left = root.Left;
@@ -82,7 +82,7 @@ namespace TreeNode
             }
         }
 
-        public int Height(Node<T> node)
+        public int Height(TreeNode<T> node)
         {
             if(node == null)
             {
@@ -122,10 +122,10 @@ namespace TreeNode
             if(this != null && left != null)
             {
 
-                Node<T> oldRight = right;
-                Node<T> oldLeft = left;
+                TreeNode<T> oldRight = right;
+                TreeNode<T> oldLeft = left;
 
-                Node<T> newNode = new Node<T>(data);
+                TreeNode<T> newNode = new TreeNode<T>(data);
 
                 newNode.left = oldLeft.right;
                 newNode.right = oldRight;
@@ -156,10 +156,10 @@ namespace TreeNode
         {
             if(this != null && right != null)
             {
-                Node<T> oldRight = right;
-                Node<T> oldLeft = left;
+                TreeNode<T> oldRight = right;
+                TreeNode<T> oldLeft = left;
 
-                Node<T> newNode = new Node<T>(data);
+                TreeNode<T> newNode = new TreeNode<T>(data);
 
                 newNode.right = oldRight.left;
                 newNode.left = oldLeft;
@@ -185,15 +185,15 @@ namespace TreeNode
         /// </summary>
         /// <returns>
         /// </returns>
-        public Node<T> LeftRotate(Node<T> node)
+        public TreeNode<T> LeftRotate(TreeNode<T> node)
         {
             if(node != null && node.left != null)
             {
 
-                Node<T> oldRight = node.right;
-                Node<T> oldLeft = node.left;
+                TreeNode<T> oldRight = node.right;
+                TreeNode<T> oldLeft = node.left;
 
-                Node<T> newNode = new Node<T>(node.data);
+                TreeNode<T> newNode = new TreeNode<T>(node.data);
 
                 newNode.left = oldLeft.right;
                 newNode.right = oldRight;
@@ -220,15 +220,15 @@ namespace TreeNode
         /// </summary>
         /// <returns>
         /// </returns>
-        public Node<T> RightRotate(Node<T> node)
+        public TreeNode<T> RightRotate(TreeNode<T> node)
         {
             if(node != null && right != null)
             {
 
-                Node<T> oldRight = node.right;
-                Node<T> oldLeft = node.left;
+                TreeNode<T> oldRight = node.right;
+                TreeNode<T> oldLeft = node.left;
 
-                Node<T> newNode = new Node<T>(node.data);
+                TreeNode<T> newNode = new TreeNode<T>(node.data);
 
                 newNode.right = oldRight.left;
                 newNode.left = oldLeft;
@@ -253,7 +253,7 @@ namespace TreeNode
                 {
                     if(Left == null)
                     {
-                        Left = new Node<T>(value);
+                        Left = new TreeNode<T>(value);
                     }
                     else
                     {
@@ -264,7 +264,7 @@ namespace TreeNode
                 {
                     if(Right == null)
                     {
-                        Right = new Node<T>(value);
+                        Right = new TreeNode<T>(value);
                     }
                     else
                     {
@@ -275,7 +275,7 @@ namespace TreeNode
 
                 if(bf!=-1 && bf!=0 && bf!=1)
                 {
-                    Node<T> newRoot = Balance(bf ,this);
+                    TreeNode<T> newRoot = Balance(bf ,this);
                     if(newRoot != null)
                     {
 
@@ -291,7 +291,7 @@ namespace TreeNode
                 return false;
             }
         }
-        public Node<T> Insert(Node<T> value)
+        public TreeNode<T> Insert(TreeNode<T> value)
         {
             if(this == null)
             {
@@ -326,7 +326,7 @@ namespace TreeNode
 
                 if(bf!=-1 && bf!=0 && bf!=1)
                 {
-                    Node<T> newRoot = Balance(bf ,this);
+                    TreeNode<T> newRoot = Balance(bf ,this);
                     this.Data = newRoot.Data;
                     this.Left = newRoot.Left;
                     this.Right = newRoot.Right;
@@ -338,9 +338,9 @@ namespace TreeNode
                 return null;
             }
         }
-        public bool Delete(Node<T> node) => throw new System.NotImplementedException();
-        public Node<T> Remove(Node<T> node) => throw new System.NotImplementedException();
-        public bool Contains(Node<T> node)
+        public bool Delete(TreeNode<T> node) => throw new System.NotImplementedException();
+        public TreeNode<T> Remove(TreeNode<T> node) => throw new System.NotImplementedException();
+        public bool Contains(TreeNode<T> node)
         {
             if(node == null)
             {
@@ -365,7 +365,7 @@ namespace TreeNode
                 return true;
             }
         }
-        public Node<T> Find(T value)
+        public TreeNode<T> Find(T value)
         {
             if(this == null || Data.CompareTo(value) == 0)
             {
@@ -381,7 +381,7 @@ namespace TreeNode
             }
         }
 
-        public void InOrderTravers(Node<T> root)
+        public void InOrderTravers(TreeNode<T> root)
         {
             if(root == null)
             {
@@ -391,7 +391,7 @@ namespace TreeNode
             //Console.WriteLine(root.Data);
             InOrderTravers(root.Right);
         }
-        public void PreOrderTravers(Node<T> root)
+        public void PreOrderTravers(TreeNode<T> root)
         {
             // Base case
             if(root == null)
@@ -402,7 +402,7 @@ namespace TreeNode
             PreOrderTravers(root.Left);
             PreOrderTravers(root.Right);
         }
-        public void PostOrderTravers(Node<T> root)
+        public void PostOrderTravers(TreeNode<T> root)
         {
             // Base case
             if(root == null)
@@ -425,7 +425,7 @@ namespace TreeNode
             return Height(Left) - Height(Right);
 
         }
-        public int GetBalance(Node<T> node)
+        public int GetBalance(TreeNode<T> node)
         {
 
             if(node == null)
@@ -436,7 +436,7 @@ namespace TreeNode
             return Height(node.Left) - Height(node.Right);
 
         }
-        public Node<T> Balance(int BalFac, Node<T> node)
+        public TreeNode<T> Balance(int BalFac, TreeNode<T> node)
         {
 
             if(BalFac > 1)
@@ -470,40 +470,40 @@ namespace TreeNode
             }
             return null;
         }
-        public Node<T> Min()
+        public TreeNode<T> Min()
         {
             if(left == null)
             {
-                return new Node<T>(Data);
+                return new TreeNode<T>(Data);
             }
             return left.Min();
         }
-        public Node<T> Max()
+        public TreeNode<T> Max()
         {
             if(right == null)
             {
-                return new Node<T>(Data);
+                return new TreeNode<T>(Data);
             }
             return right.Max();
         }
 
-        public Node<T> Min(Node<T> node)
+        public TreeNode<T> Min(TreeNode<T> node)
         {
             if(node.left == null)
             {
-                return new Node<T>(node.Data);
+                return new TreeNode<T>(node.Data);
             }
             return Min(node.left);
         }
-        public Node<T> Max(Node<T> node)
+        public TreeNode<T> Max(TreeNode<T> node)
         {
             if(node.right == null)
             {
-                return new Node<T>(node.data);
+                return new TreeNode<T>(node.data);
             }
             return Max(node.right);
         }
-        public Node<T> Successor(Node<T> node)
+        public TreeNode<T> Successor(TreeNode<T> node)
         {
 
             if(node.left == null)
@@ -513,12 +513,12 @@ namespace TreeNode
 
             return node;
         }
-        public Node<T> Predcessor(Node<T> node)
+        public TreeNode<T> Predcessor(TreeNode<T> node)
         {
-            return new Node<T>();
+            return new TreeNode<T>();
         }
 
-        public Node<T> Successor()
+        public TreeNode<T> Successor()
         {
             // Base case
             if(right == null)
@@ -531,9 +531,9 @@ namespace TreeNode
             }
             return Successor(right.right);
         }
-        public Node<T> Predcessor()
+        public TreeNode<T> Predcessor()
         {
-            return new Node<T>();
+            return new TreeNode<T>();
         }
 
         public override bool Equals(object obj) => base.Equals(obj);
