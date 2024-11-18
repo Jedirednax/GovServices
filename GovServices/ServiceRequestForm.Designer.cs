@@ -31,7 +31,6 @@
             this.slcServiceREquestHome = new System.Windows.Forms.SplitContainer();
             this.btnClear = new System.Windows.Forms.Button();
             this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.ViewDependencies = new System.Windows.Forms.DataGridViewButtonColumn();
             this.txtServiceID = new System.Windows.Forms.TextBox();
             this.lblServiceId = new System.Windows.Forms.Label();
             this.tableLayoutPanel1 = new System.Windows.Forms.TableLayoutPanel();
@@ -73,19 +72,12 @@
             // dataGridView1
             // 
             this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
-            this.ViewDependencies});
             this.dataGridView1.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dataGridView1.Location = new System.Drawing.Point(0, 0);
             this.dataGridView1.Name = "dataGridView1";
             this.dataGridView1.Size = new System.Drawing.Size(530, 450);
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
-            // 
-            // ViewDependencies
-            // 
-            this.ViewDependencies.HeaderText = "ViewDependencies";
-            this.ViewDependencies.Name = "ViewDependencies";
             // 
             // txtServiceID
             // 
@@ -145,7 +137,6 @@
         private System.Windows.Forms.SplitContainer slcServiceREquestHome;
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Button btnClear;
-        private System.Windows.Forms.DataGridViewButtonColumn ViewDependencies;
         private System.Windows.Forms.TextBox txtServiceID;
         private System.Windows.Forms.Label lblServiceId;
         private System.Windows.Forms.TableLayoutPanel tableLayoutPanel1;

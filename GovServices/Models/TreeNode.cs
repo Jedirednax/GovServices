@@ -380,13 +380,13 @@ namespace TreeNode
             {
                 return this;
             }
-            if(Data.CompareTo(value) < 0)
+            if(Data.CompareTo(value) <0)
             {
-                return Left?.Find(value);
+                return Left.Find(value);
             }
-            else // Otherwise, search the right subtree
+            else
             {
-                return Right?.Find(value);
+                return Right.Find(value);
             }
         }
         public TreeNode<T> Find(Guid serviceID)

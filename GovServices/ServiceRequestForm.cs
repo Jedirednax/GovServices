@@ -43,13 +43,18 @@ namespace GovServices
         {
             string y = txtServiceID.Text;
             ServiceRequest p = new ServiceRequest();
-            p.ServiceID = Guid.Parse(y);
-            Debug.WriteLine(p);
-            TreeNode.TreeNode<ServiceRequest> l = StorageHelper.Instance.Requests.Find(p);
-            if(l != null)
+            try
             {
-                MessageBox.Show(l.Data.ToString());
+
+                p.ServiceID = Guid.Parse(y);
+                Debug.WriteLine(p);
+                TreeNode.TreeNode<ServiceRequest> l = StorageHelper.Instance.Requests.Find(p);
+                if(l != null)
+                {
+                    MessageBox.Show(l.Data.ToString());
+                }
             }
+            catch { MessageBox.Show("Make sure you are entering  valid GUID from the list."); }
         }
 
         private void txtServiceID_TextChanged(object sender, EventArgs e)

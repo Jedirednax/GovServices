@@ -1,6 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Diagnostics;
 
 namespace GovServices.Models
 {
@@ -48,16 +47,7 @@ namespace GovServices.Models
 
             if(obj is ServiceRequest otherRequest)
             {
-                // Check Priority - ignore if Priority is 0
-                if(this.Priority != 0 && otherRequest.Priority != 0)
-                {
-                    if(this.Priority != otherRequest.Priority)
-                    {
-                        return this.Priority.CompareTo(otherRequest.Priority);
-                    }
-                }
 
-                // If Priority is 0, skip the Priority comparison and compare by ServiceID
                 return this.ServiceID.CompareTo(otherRequest.ServiceID);
             }
 
