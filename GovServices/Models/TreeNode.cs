@@ -376,7 +376,7 @@ namespace TreeNode
         }
         public TreeNode<T> Find(T value)
         {
-            if(this == null || Data.CompareTo(value) == 0)
+            if(this == null || Data.CompareTo(value) == 0 || Data.Equals(value))
             {
                 return this;
             }
@@ -389,8 +389,27 @@ namespace TreeNode
                 return Right?.Find(value);
             }
         }
-
-
+        public TreeNode<T> Find(Guid serviceID)
+        {
+            // Base case: if the current node is null, return null (not found)
+            if(this == null)
+            {
+                return null;
+            }
+            if(this.data.Equals(serviceID))
+            {
+                return this;
+            }
+            TreeNode<T> res = Left.Find(serviceID);
+            if(res != null)
+            {
+                return res;
+            }
+            else
+            {
+                return Right.Find(serviceID);
+            }
+        }
         public List<T> InOrderTraversal()
         {
             List<T> result = new List<T>();

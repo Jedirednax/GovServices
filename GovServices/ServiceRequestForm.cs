@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Windows.Forms;
 using GovServices.Models;
 
@@ -43,7 +44,7 @@ namespace GovServices
             string y = txtServiceID.Text;
             ServiceRequest p = new ServiceRequest();
             p.ServiceID = Guid.Parse(y);
-
+            Debug.WriteLine(p);
             TreeNode.TreeNode<ServiceRequest> l = StorageHelper.Instance.Requests.Find(p);
             if(l != null)
             {

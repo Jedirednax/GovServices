@@ -18,7 +18,14 @@ namespace GovServices.Models
 
         public Dictionary<Guid, string> Dependendinceies { get; set; }
 
-        public override bool Equals(object obj) => base.Equals(obj);
+        public override bool Equals(object obj)
+        {
+            if(obj is ServiceRequest otherRequest)
+            {
+                return this.ServiceID.Equals(otherRequest.ServiceID);
+            }
+            return false;
+        }
         public override int GetHashCode() => base.GetHashCode();
         public override string ToString()
         {
@@ -34,25 +41,26 @@ namespace GovServices.Models
         }
         public int CompareTo(object obj)
         {
-            Debug.WriteLine("Services Compare");
             if(obj == null)
             {
                 return 0;
             }
 
-            if(obj is ServiceRequest)
+            if(obj is ServiceRequest otherRequest)
             {
-
-                if(Priority != ((ServiceRequest)obj).Priority)
+                // Check Priority - ignore if Priority is 0
+                if(this.Priority != 0 && otherRequest.Priority != 0)
                 {
-
-                    Debug.WriteLine("Priority");
-                    return Priority.CompareTo(((ServiceRequest)obj).Priority);
+                    if(this.Priority != otherRequest.Priority)
+                    {
+                        return this.Priority.CompareTo(otherRequest.Priority);
+                    }
                 }
 
-                Debug.WriteLine("ServiceID");
-                return ServiceID.CompareTo(((ServiceRequest)obj).ServiceID);
+                // If Priority is 0, skip the Priority comparison and compare by ServiceID
+                return this.ServiceID.CompareTo(otherRequest.ServiceID);
             }
+
             return 0;
         }
     }
