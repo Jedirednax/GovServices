@@ -28,6 +28,15 @@ namespace GovServices.Models
         public override int GetHashCode() => base.GetHashCode();
         public override string ToString()
         {
+            string deps = string.Empty;
+            if(Dependendinceies != null)
+            {
+                foreach(KeyValuePair<Guid, string> dep in Dependendinceies)
+                {
+
+                    deps +=dep.Value + "\n";
+                }
+            }
             return
             $"Service ID: {ServiceID}\n"+
             $"Service Name: {ServiceName}\n"+
@@ -35,7 +44,8 @@ namespace GovServices.Models
             $"Request Status: {RequestStatus}\n"+
             $"Date of Request: {DateOfRequest: yyyy-MM-dd}\n"+
             $"Location of Request: {LocationOfRequest}\n"+
-            $"Priority: {Priority}\n";
+            $"Priority: {Priority}\n" +
+            $"Deps:{deps}";
 
         }
         public int CompareTo(object obj)
