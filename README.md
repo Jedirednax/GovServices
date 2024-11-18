@@ -70,27 +70,11 @@ Change LOG 1.1:
 Change Log 1.2:
  + Added Service Report
  + Added BinarySerach Tree
-
-FeedBackCHangeLog
+ + Added Graph to display Service REquests
+Feed Back Change Log
  + Created new storgage Helper
  + update data structures used for Handlonig reports
  + Fixed missing search Feature
-
-
-TODO
-+ Service REquest
-+ BinaryTree to store ServiceRequest
-+ + Service REquest Status
-  + Title
-  + Date
-  + type
-  + location
-  + GUID
-
-
-  Implimintation Report
-+ Complition Report
-+ Recomendation Report
 
 
 

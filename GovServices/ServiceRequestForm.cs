@@ -51,5 +51,15 @@ namespace GovServices
                 MessageBox.Show(l.Data.ToString());
             }
         }
+
+        private void txtServiceID_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblServiceId_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
