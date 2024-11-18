@@ -1,7 +1,10 @@
 ﻿using System;
+using System.Collections.Generic;
+using GovServices.Models;
 
 namespace TreeNode
 {
+
     public class TreeNode<T> where T : IComparable
     {
         private T data;
@@ -247,9 +250,15 @@ namespace TreeNode
             {
                 return false;
             }
+
             if(value != null)
             {
-                if(Data.CompareTo(value)<0)
+                if(Data == null)
+                {
+                    Data = value;
+                    return true;
+                }
+                if(Data.CompareTo(value) < 0)
                 {
                     if(Left == null)
                     {
@@ -381,6 +390,24 @@ namespace TreeNode
             }
         }
 
+
+        public List<T> InOrderTraversal()
+        {
+            List<T> result = new List<T>();
+            InOrderTraversal(this, result);
+            return result;
+        }
+
+        private void InOrderTraversal(TreeNode<T> node, List<T> result)
+        {
+            if(node == null)
+            {
+                return;
+            }
+            InOrderTraversal(node.Left, result);
+            result.Add(node.Data);
+            InOrderTraversal(node.Right, result);
+        }
         public void InOrderTravers(TreeNode<T> root)
         {
             if(root == null)
@@ -536,6 +563,34 @@ namespace TreeNode
             return new TreeNode<T>();
         }
 
+        public Graph<T> ToGraph()
+        {
+            Graph<T> graph = new Graph<T>();
+            if(this != null)
+            {
+                AddToGraph(this, graph, null);
+            }
+            return graph;
+        }
+
+        private void AddToGraph(TreeNode<T> current, Graph<T> graph, Node<T> parentGraphNode)
+        {
+            if(current == null)
+            {
+                return;
+            }
+
+            Node<T> currentGraphNode = new Node<T>(current.Data);
+            graph.AddNode(currentGraphNode);
+
+            if(parentGraphNode != null)
+            {
+                graph.AddEdge(parentGraphNode, currentGraphNode);
+            }
+
+            AddToGraph(current.Left, graph, currentGraphNode);
+            AddToGraph(current.Right, graph, currentGraphNode);
+        }
         public override bool Equals(object obj) => base.Equals(obj);
         public override int GetHashCode() => base.GetHashCode();
         public override string ToString() => base.ToString();

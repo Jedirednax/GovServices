@@ -47,13 +47,13 @@
             this.dtpStartDate = new System.Windows.Forms.DateTimePicker();
             this.chbEndDate = new System.Windows.Forms.CheckBox();
             this.dtpEndDate = new System.Windows.Forms.DateTimePicker();
-            this.lsbSearches = new System.Windows.Forms.ListBox();
+            this.lsbRec = new System.Windows.Forms.ListBox();
             this.btnSerach = new System.Windows.Forms.Button();
+            this.btnClear = new System.Windows.Forms.Button();
+            this.lsbSearches = new System.Windows.Forms.ListBox();
             this.tableLayoutPanel2 = new System.Windows.Forms.TableLayoutPanel();
             this.storageHelperBindingSource = new System.Windows.Forms.BindingSource(this.components);
             this.eventsAnnouncementsBindingSource = new System.Windows.Forms.BindingSource(this.components);
-            this.btnClear = new System.Windows.Forms.Button();
-            this.lsbRec = new System.Windows.Forms.ListBox();
             ((System.ComponentModel.ISupportInitialize)(this.dgvEvents)).BeginInit();
             this.flowLayoutPanel1.SuspendLayout();
             this.tableLayoutPanel1.SuspendLayout();
@@ -133,10 +133,10 @@
             this.dgvEvents.AutoGenerateColumns = global::GovServices.Properties.Settings.Default.autoCol;
             this.dgvEvents.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvEvents.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvEvents.Location = new System.Drawing.Point(236, 3);
+            this.dgvEvents.Location = new System.Drawing.Point(322, 3);
             this.dgvEvents.Name = "dgvEvents";
             this.dgvEvents.ReadOnly = true;
-            this.dgvEvents.Size = new System.Drawing.Size(778, 559);
+            this.dgvEvents.Size = new System.Drawing.Size(692, 559);
             this.dgvEvents.TabIndex = 6;
             // 
             // flowLayoutPanel1
@@ -155,7 +155,7 @@
             this.flowLayoutPanel1.Location = new System.Drawing.Point(3, 3);
             this.flowLayoutPanel1.MinimumSize = new System.Drawing.Size(100, 200);
             this.flowLayoutPanel1.Name = "flowLayoutPanel1";
-            this.flowLayoutPanel1.Size = new System.Drawing.Size(227, 559);
+            this.flowLayoutPanel1.Size = new System.Drawing.Size(313, 559);
             this.flowLayoutPanel1.TabIndex = 6;
             this.flowLayoutPanel1.WrapContents = false;
             // 
@@ -163,7 +163,7 @@
             // 
             this.btnToday.Location = new System.Drawing.Point(3, 3);
             this.btnToday.Name = "btnToday";
-            this.btnToday.Size = new System.Drawing.Size(208, 23);
+            this.btnToday.Size = new System.Drawing.Size(310, 23);
             this.btnToday.TabIndex = 15;
             this.btnToday.Text = "Show Todays Events";
             this.btnToday.UseVisualStyleBackColor = true;
@@ -178,7 +178,7 @@
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(3, 32);
             this.cmbCategory.Name = "cmbCategory";
-            this.cmbCategory.Size = new System.Drawing.Size(221, 21);
+            this.cmbCategory.Size = new System.Drawing.Size(310, 21);
             this.cmbCategory.TabIndex = 8;
             this.cmbCategory.ValueMember = "Categories";
             this.cmbCategory.SelectedIndexChanged += new System.EventHandler(this.cmbCategory_SelectedIndexChanged);
@@ -202,7 +202,7 @@
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle());
             this.tableLayoutPanel1.RowStyles.Add(new System.Windows.Forms.RowStyle(System.Windows.Forms.SizeType.Absolute, 20F));
-            this.tableLayoutPanel1.Size = new System.Drawing.Size(221, 118);
+            this.tableLayoutPanel1.Size = new System.Drawing.Size(310, 118);
             this.tableLayoutPanel1.TabIndex = 12;
             // 
             // chbStartDate
@@ -212,7 +212,7 @@
             this.chbStartDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chbStartDate.Location = new System.Drawing.Point(3, 3);
             this.chbStartDate.Name = "chbStartDate";
-            this.chbStartDate.Size = new System.Drawing.Size(215, 17);
+            this.chbStartDate.Size = new System.Drawing.Size(304, 17);
             this.chbStartDate.TabIndex = 1;
             this.chbStartDate.Text = "Start Date";
             this.chbStartDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -224,7 +224,7 @@
             this.dtpStartDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dtpStartDate.Location = new System.Drawing.Point(3, 26);
             this.dtpStartDate.Name = "dtpStartDate";
-            this.dtpStartDate.Size = new System.Drawing.Size(215, 20);
+            this.dtpStartDate.Size = new System.Drawing.Size(304, 20);
             this.dtpStartDate.TabIndex = 4;
             // 
             // chbEndDate
@@ -234,7 +234,7 @@
             this.chbEndDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.chbEndDate.Location = new System.Drawing.Point(3, 52);
             this.chbEndDate.Name = "chbEndDate";
-            this.chbEndDate.Size = new System.Drawing.Size(215, 17);
+            this.chbEndDate.Size = new System.Drawing.Size(304, 17);
             this.chbEndDate.TabIndex = 2;
             this.chbEndDate.Text = "EndDate";
             this.chbEndDate.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -246,17 +246,18 @@
             this.dtpEndDate.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dtpEndDate.Location = new System.Drawing.Point(3, 75);
             this.dtpEndDate.Name = "dtpEndDate";
-            this.dtpEndDate.Size = new System.Drawing.Size(215, 20);
+            this.dtpEndDate.Size = new System.Drawing.Size(304, 20);
             this.dtpEndDate.TabIndex = 5;
             // 
-            // lsbSearches
+            // lsbRec
             // 
-            this.lsbSearches.FormattingEnabled = true;
-            this.lsbSearches.Location = new System.Drawing.Point(3, 452);
-            this.lsbSearches.Name = "lsbSearches";
-            this.lsbSearches.Size = new System.Drawing.Size(221, 95);
-            this.lsbSearches.TabIndex = 16;
-            this.lsbSearches.SelectedIndexChanged += new System.EventHandler(this.lsbSearches_SelectedIndexChanged);
+            this.lsbRec.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lsbRec.FormattingEnabled = true;
+            this.lsbRec.Location = new System.Drawing.Point(3, 183);
+            this.lsbRec.Name = "lsbRec";
+            this.lsbRec.Size = new System.Drawing.Size(310, 95);
+            this.lsbRec.TabIndex = 18;
+            this.lsbRec.SelectedIndexChanged += new System.EventHandler(this.lsbRec_SelectedIndexChanged);
             // 
             // btnSerach
             // 
@@ -264,17 +265,39 @@
             this.btnSerach.Dock = System.Windows.Forms.DockStyle.Bottom;
             this.btnSerach.Location = new System.Drawing.Point(3, 284);
             this.btnSerach.Name = "btnSerach";
-            this.btnSerach.Size = new System.Drawing.Size(221, 78);
+            this.btnSerach.Size = new System.Drawing.Size(310, 78);
             this.btnSerach.TabIndex = 3;
             this.btnSerach.Text = "Filter";
             this.btnSerach.UseVisualStyleBackColor = true;
             this.btnSerach.Click += new System.EventHandler(this.btnSerach_Click);
             // 
+            // btnClear
+            // 
+            this.btnClear.AutoSize = true;
+            this.btnClear.Dock = System.Windows.Forms.DockStyle.Bottom;
+            this.btnClear.Location = new System.Drawing.Point(3, 368);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(310, 78);
+            this.btnClear.TabIndex = 17;
+            this.btnClear.Text = "Clear";
+            this.btnClear.UseVisualStyleBackColor = true;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
+            // 
+            // lsbSearches
+            // 
+            this.lsbSearches.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.lsbSearches.FormattingEnabled = true;
+            this.lsbSearches.Location = new System.Drawing.Point(3, 452);
+            this.lsbSearches.Name = "lsbSearches";
+            this.lsbSearches.Size = new System.Drawing.Size(310, 95);
+            this.lsbSearches.TabIndex = 16;
+            this.lsbSearches.SelectedIndexChanged += new System.EventHandler(this.lsbSearches_SelectedIndexChanged);
+            // 
             // tableLayoutPanel2
             // 
             this.tableLayoutPanel2.ColumnCount = 2;
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
-            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle());
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 31.36676F));
+            this.tableLayoutPanel2.ColumnStyles.Add(new System.Windows.Forms.ColumnStyle(System.Windows.Forms.SizeType.Percent, 68.63323F));
             this.tableLayoutPanel2.Controls.Add(this.dgvEvents, 1, 0);
             this.tableLayoutPanel2.Controls.Add(this.flowLayoutPanel1, 0, 0);
             this.tableLayoutPanel2.Dock = System.Windows.Forms.DockStyle.Fill;
@@ -292,26 +315,6 @@
             // eventsAnnouncementsBindingSource
             // 
             this.eventsAnnouncementsBindingSource.DataSource = typeof(GovServices.EventsAnnouncements);
-            // 
-            // btnClear
-            // 
-            this.btnClear.AutoSize = true;
-            this.btnClear.Dock = System.Windows.Forms.DockStyle.Bottom;
-            this.btnClear.Location = new System.Drawing.Point(3, 368);
-            this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(221, 78);
-            this.btnClear.TabIndex = 17;
-            this.btnClear.Text = "Clear";
-            this.btnClear.UseVisualStyleBackColor = true;
-            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
-            // 
-            // lsbRec
-            // 
-            this.lsbRec.FormattingEnabled = true;
-            this.lsbRec.Location = new System.Drawing.Point(3, 183);
-            this.lsbRec.Name = "lsbRec";
-            this.lsbRec.Size = new System.Drawing.Size(221, 95);
-            this.lsbRec.TabIndex = 18;
             // 
             // EventsAnnouncements
             // 

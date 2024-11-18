@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Diagnostics;
 
 namespace GovServices
 {
@@ -26,12 +27,20 @@ namespace GovServices
         }
         public UserSearch(string[] strings)
         {
-            this.categoryUsed = Convert.ToBoolean(strings[0]);
-            this.category     = strings[1];
-            EndDateUsed       = Convert.ToBoolean(strings[2]);
-            EndDate           = Convert.ToDateTime(strings[3]);
-            StartDateUsed     = Convert.ToBoolean(strings[4]);
-            StartDate         = Convert.ToDateTime(strings[5]);
+            try
+            {
+
+                this.categoryUsed = Convert.ToBoolean(strings[0]);
+                this.category     = strings[1];
+                EndDateUsed       = Convert.ToBoolean(strings[2]);
+                EndDate           = Convert.ToDateTime(strings[3]);
+                StartDateUsed     = Convert.ToBoolean(strings[4]);
+                StartDate         = Convert.ToDateTime(strings[5]);
+            }
+            catch
+            {
+                Debug.WriteLine("UserSearcy");
+            }
         }
 
         public override string ToString()

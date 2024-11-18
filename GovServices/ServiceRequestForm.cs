@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 using GovServices.Models;
 
@@ -8,7 +9,12 @@ namespace GovServices
     {
         public ServiceRequestForm()
         {
+            //StorageHelper.Instance.populate();
             InitializeComponent();
+            //dataGridView1.DataSource = StorageHelper.Instance.Requests.InOrderTraversal();
+            Graph<ServiceRequest> grap = StorageHelper.Instance.Requests.ToGraph();
+            dataGridView1.DataSource = grap.DisplayGraph();
+
         }
 
         public void ResultPopulate(List<ServiceRequest> test)
@@ -26,10 +32,23 @@ namespace GovServices
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-            var t = e.RowIndex;
-            var g = dataGridView1.Rows[e.RowIndex];
-            var y = g.DataBoundItem;
+            int t = e.RowIndex;
+            DataGridViewRow g = dataGridView1.Rows[e.RowIndex];
+            object y = g.DataBoundItem;
 
+        }
+
+        private void btnClear_Click(object sender, EventArgs e)
+        {
+            string y = txtServiceID.Text;
+            ServiceRequest p = new ServiceRequest();
+            p.ServiceID = Guid.Parse(y);
+
+            TreeNode.TreeNode<ServiceRequest> l = StorageHelper.Instance.Requests.Find(p);
+            if(l != null)
+            {
+                MessageBox.Show(l.Data.ToString());
+            }
         }
     }
 }

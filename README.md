@@ -91,3 +91,13 @@ TODO
   Implimintation Report
 + Complition Report
 + Recomendation Report
+
+
+
+# Implimintation
+ + AVL tree
+ + THe use if the AVL tress is there is a lmited number of service erquests, with typiclay non repeationg types and values allowing for the use of a tree as they best suit Uniqu once off instances.
+ + It also allows for ease of searhcing
+ + Graph
+ + The use of graph for displaying the REquests is useful as he request ha a set of dependencies that are stored an it the tree. To use the grapgh to likn to is requred values improves teh  speed it takes to find thm.
+# Completed Prpject

@@ -29,10 +29,17 @@ namespace GovServices.Models
 
         public Category(string line)
         {
+            try
+            {
             string[] array = line.Split(';');
             this.Name        = array[0];
-            this.Priority    = Convert.ToInt32(array[1]);
 
+                this.Priority    = Convert.ToInt32(array[1]);
+            }
+            catch
+            {
+                Priority = 1;
+            }
         }
 
         public void ItemSearched()

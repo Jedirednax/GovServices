@@ -12,7 +12,7 @@ namespace GovServices.Models
             this.Nodes.Add(node);
         }
 
-        public void AddEdge(Node<T> from, Node<T> to, int weight)
+        public void AddEdge(Node<T> from, Node<T> to, int weight = 1)
         {
             Edge<T> edge = new Edge<T>(from, to, weight);
             this.Edges.Add(edge);
@@ -20,10 +20,23 @@ namespace GovServices.Models
             from.Neighbours.Add(to);
             from.Weights.Add(weight);
         }
+        public List<T> DisplayGraph()
+        {
+            List<T> deps = new List<T>();
+            foreach(Node<T> node in Nodes)
+            {
+                deps.Add(node.Data);
+                for(int i = 0; i < node.Neighbours.Count; i++)
+                {
+
+                }
+            }
+            return deps;
+        }
     }
     public class Node<T>
     {
-        public int Index { get; set; }
+        //public int Index { get; set; }
         public T Data { get; set; }
 
         public List<Node<T>> Neighbours { get; set; } = new List<Node<T>>();
@@ -32,9 +45,9 @@ namespace GovServices.Models
         // It stores the weights of the edges in the same order as the neighbours
         public List<int> Weights { get; set; } = new List<int>();
 
-        public Node(int index, T data)
+        public Node(T data)
         {
-            this.Index = index;
+            //this.Index = index;
             this.Data = data;
         }
     }

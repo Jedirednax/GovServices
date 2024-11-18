@@ -29,9 +29,10 @@
         private void InitializeComponent()
         {
             this.slcServiceREquestHome = new System.Windows.Forms.SplitContainer();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.btnClear = new System.Windows.Forms.Button();
+            this.dataGridView1 = new System.Windows.Forms.DataGridView();
             this.ViewDependencies = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.txtServiceID = new System.Windows.Forms.TextBox();
             ((System.ComponentModel.ISupportInitialize)(this.slcServiceREquestHome)).BeginInit();
             this.slcServiceREquestHome.Panel1.SuspendLayout();
             this.slcServiceREquestHome.Panel2.SuspendLayout();
@@ -47,6 +48,7 @@
             // 
             // slcServiceREquestHome.Panel1
             // 
+            this.slcServiceREquestHome.Panel1.Controls.Add(this.txtServiceID);
             this.slcServiceREquestHome.Panel1.Controls.Add(this.btnClear);
             // 
             // slcServiceREquestHome.Panel2
@@ -55,6 +57,16 @@
             this.slcServiceREquestHome.Size = new System.Drawing.Size(800, 450);
             this.slcServiceREquestHome.SplitterDistance = 266;
             this.slcServiceREquestHome.TabIndex = 0;
+            // 
+            // btnClear
+            // 
+            this.btnClear.Location = new System.Drawing.Point(91, 196);
+            this.btnClear.Name = "btnClear";
+            this.btnClear.Size = new System.Drawing.Size(75, 23);
+            this.btnClear.TabIndex = 0;
+            this.btnClear.Text = "button1";
+            this.btnClear.UseVisualStyleBackColor = true;
+            this.btnClear.Click += new System.EventHandler(this.btnClear_Click);
             // 
             // dataGridView1
             // 
@@ -68,19 +80,17 @@
             this.dataGridView1.TabIndex = 0;
             this.dataGridView1.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
             // 
-            // btnClear
-            // 
-            this.btnClear.Location = new System.Drawing.Point(91, 196);
-            this.btnClear.Name = "btnClear";
-            this.btnClear.Size = new System.Drawing.Size(75, 23);
-            this.btnClear.TabIndex = 0;
-            this.btnClear.Text = "button1";
-            this.btnClear.UseVisualStyleBackColor = true;
-            // 
             // ViewDependencies
             // 
             this.ViewDependencies.HeaderText = "ViewDependencies";
             this.ViewDependencies.Name = "ViewDependencies";
+            // 
+            // txtServiceID
+            // 
+            this.txtServiceID.Location = new System.Drawing.Point(91, 148);
+            this.txtServiceID.Name = "txtServiceID";
+            this.txtServiceID.Size = new System.Drawing.Size(100, 20);
+            this.txtServiceID.TabIndex = 1;
             // 
             // ServiceRequestForm
             // 
@@ -91,6 +101,7 @@
             this.Name = "ServiceRequestForm";
             this.Text = "ServiceRequestForm";
             this.slcServiceREquestHome.Panel1.ResumeLayout(false);
+            this.slcServiceREquestHome.Panel1.PerformLayout();
             this.slcServiceREquestHome.Panel2.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.slcServiceREquestHome)).EndInit();
             this.slcServiceREquestHome.ResumeLayout(false);
@@ -105,5 +116,6 @@
         private System.Windows.Forms.DataGridView dataGridView1;
         private System.Windows.Forms.Button btnClear;
         private System.Windows.Forms.DataGridViewButtonColumn ViewDependencies;
+        private System.Windows.Forms.TextBox txtServiceID;
     }
 }

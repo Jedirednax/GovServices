@@ -22,6 +22,9 @@ namespace GovServices
             //dgvEvents.DataSource = StorageHelper.Instance.Events.ToList();
 
             cmbCategory.DataSource = StorageHelper.Instance.Categories.ToList();
+
+            lsbRec.DataSource = StorageHelper.Instance.Recomended();
+            lsbRec.SelectedIndex = -1;
         }
 
         private void btnSerach_Click(object sender, System.EventArgs e)
@@ -139,6 +142,39 @@ namespace GovServices
         private void lsbSearches_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void lsbRec_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            UserSearch y = (UserSearch)lsbRec.SelectedItem;
+            if(y != null)
+            {
+
+                chbStartDate.Checked = y.StartDateUsed;
+                chbEndDate.Checked = y.EndDateUsed;
+
+                dtpStartDate.Enabled = true;
+                if(y.StartDate.CompareTo(dtpStartDate.MinDate)>0)
+                {
+                    dtpStartDate.Value = y.StartDate;
+                }
+                else
+                {
+                    dtpStartDate.Value =dtpStartDate.MinDate;
+                }
+
+                dtpEndDate.Enabled = true;
+                if(y.EndDate.CompareTo(dtpEndDate.MaxDate)<0)
+                {
+
+                    dtpEndDate.Value = y.EndDate;
+                }
+                else
+                {
+                    dtpEndDate.Value =dtpEndDate.MaxDate;
+                }
+                cmbCategory.FindString(y.category);
+            }
         }
     }
 }

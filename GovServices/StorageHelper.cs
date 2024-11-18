@@ -3,8 +3,10 @@ using System.Collections.Generic;
 using System.Collections.Specialized;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using DotNetty.Common.Utilities;
 using GovServices.Models;
+using TreeNode;
 
 namespace GovServices
 {
@@ -21,6 +23,7 @@ namespace GovServices
             GetReport();
             GetEvents();
             //GetDateRange();
+            populate();
         }
 
         public static StorageHelper Instance
@@ -66,9 +69,16 @@ namespace GovServices
         private HashSet<DateTime> dates                   = new HashSet<DateTime>();
         private Queue<UserSearch>  searches               = new Queue<UserSearch> ();
         private Queue<LocalEvents> todaysEvents           = new Queue<LocalEvents>();
+        private TreeNode.TreeNode<ServiceRequest> requests = new TreeNode<ServiceRequest>();
 
         public event NotifyCollectionChangedEventHandler CollectionChanged;
-
+        public TreeNode<ServiceRequest> Requests
+        {
+            get
+            {
+                return requests;
+            }
+        }
         public HashSet<DateTime> Dates
         {
             get
@@ -275,41 +285,79 @@ namespace GovServices
             }
             OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, item));
         }
-        /*
-                public List<UserSearch> Recomended()
+
+        public List<UserSearch> Recomended()
+        {
+            List<UserSearch> tempQueue = new List<UserSearch>();
+            string path = Path.Combine(Recoreds, searFile);
+            using(StreamReader reader = new StreamReader(path))
+            {
+                while(!reader.EndOfStream)
                 {
-                    List<UserSearch> tempQueue = new List<UserSearch>();
-                    string path = Path.Combine(Recoreds, searFile);
-                    using(StreamReader reader = new StreamReader(path))
-                    {
-                        while(!reader.EndOfStream)
-                        {
-                            string record = reader.ReadLine();
-                            UserSearch obdate = new UserSearch(record.Split(','));
-                            tempQueue.Add(obdate);
-                            //OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, obdate));
-                        }
-                        reader.Close();
-                    }
-                    List<UserSearch> recs = new List<UserSearch>();
-                    foreach(var cat in categories)
-                    {
-                        var t = tempQueue.Where(x => x.category == cat.Name);
-                        t.Count();
-                        cat.Priority = t.Count();
-                        var y = t.Aggregate();
-                    }
+                    string record = reader.ReadLine();
+                    UserSearch obdate = new UserSearch(record.Split(','));
+                    tempQueue.Add(obdate);
+                    //OnCollectionChanged(new NotifyCollectionChangedEventArgs(NotifyCollectionChangedAction.Add, obdate));
                 }
-                private DateTime getStart(List<UserSearch> searches)
+                reader.Close();
+            }
+            List<UserSearch> recs = new List<UserSearch>();
+            foreach(Category cat in categories)
+            {
+                IEnumerable<UserSearch> t = tempQueue.Where(x => new Category( x.category).Name == cat.Name);
+                if(t.Any())
                 {
-                    List<DateTime> start = new List<DateTime>();
-                    foreach(var search in searches)
-                    {
-                        start.Add( search.StartDate);
-                    }
-                    return  ;
+                    Debug.WriteLine(t.Count());
+                    recs.Add(new UserSearch(true, cat.Name, true, getEnd(t.ToList()), true, getStart(t.ToList())));
                 }
-        */
+            }
+            return recs;
+        }
+
+        private DateTime getStart(List<UserSearch> searches)
+        {
+            try
+            {
+                return new DateTime((long)dates.Select(d => d.Ticks).Average());
+            }
+            catch(Exception ex)
+            {
+                Debug.WriteLine(ex);
+                return DateTime.MinValue;
+            }
+        }
+        private DateTime getEnd(List<UserSearch> searches)
+        {
+            try
+            {
+
+                return new DateTime((long)dates.Select(d => d.Ticks).Average());
+            }
+            catch(Exception ex)
+            {
+                Debug.WriteLine(ex);
+                return DateTime.MaxValue;
+            }
+        }
+
+        private int getRange(List<UserSearch> searches)
+        {
+            int range = 0;
+            int count = 0;
+            foreach(UserSearch sear in searches)
+            {
+                if(sear.StartDateUsed && sear.EndDateUsed)
+                {
+
+                    range += (int)sear.EndDate.Subtract(sear.StartDate).TotalDays;
+
+                    count++;
+                }
+            }
+
+            return (int)(range/count);
+        }
+
         #region Constants
         public void GetCategory()
         {
@@ -406,39 +454,27 @@ namespace GovServices
         public ICollection<KeyValuePair<int, LocalEvents>> SearchEvents(UserSearch user, string category)
         {
             SortedDictionary<int, LocalEvents> searchResults  = new SortedDictionary<int, LocalEvents>();
-            Debug.WriteLine(user.StartDate);
-            Debug.WriteLine(user.EndDate);
             foreach(KeyValuePair<int, LocalEvents> eve in Events)
             {
                 Debug.WriteLine(eve.Value.Date);
                 bool addEvent = true;
-
-                // Filter by start date if the start date filter is used
-                if(user.StartDateUsed && eve.Value.Date.Date  <= user.StartDate.Date)
+                if(user.StartDateUsed && eve.Value.Date.Date  <= user.StartDate)
                 {
                     addEvent = false;
                 }
-
-                // Filter by end date if the end date filter is used
-                if(user.EndDateUsed && eve.Value.Date.Date >= user.EndDate.Date)
+                if(user.EndDateUsed && eve.Value.Date.Date >= user.EndDate)
                 {
                     addEvent = false;
                 }
-
-                // Filter by category if the category filter is used
                 if(user.categoryUsed && eve.Value.Category.ToString() != user.category)
                 {
                     addEvent = false;
                 }
-
-                // Add the event to the search results if all conditions pass
                 if(addEvent)
                 {
                     searchResults.Add(eve.Key, eve.Value);
                 }
             }
-
-            // Return the search results
             return searchResults;
         }
 
@@ -464,6 +500,62 @@ namespace GovServices
                 sdic[key].Enqueue(item.Value);
             }
             return sdic;
+        }
+
+        public List<ServiceRequest> populate()
+        {
+
+            Guid incomeProofID = Guid.NewGuid();
+            Guid medicalCertificateID = Guid.NewGuid();
+            Guid backgroundVerificationID = Guid.NewGuid();
+            Guid addressProofID = Guid.NewGuid();
+
+            string[] departments = { "Finance", "Health", "Education", "Transport", "Immigration", "Social Services" };
+            string[] locations = { "New York", "California", "Texas", "Florida", "Nevada", "Oregon" };
+
+            string[] statuses = { "Pending", "Completed", "In Progress", "Rejected" };
+            Random random = new Random();
+
+            List<ServiceRequest> serviceRequests = new List<ServiceRequest>();
+
+            for(int i = 1; i <= 30; i++)
+            {
+                Dictionary<Guid, string> dependencies = new Dictionary<Guid, string>();
+
+                if(random.Next(0, 2) == 1)
+                {
+                    dependencies[incomeProofID] = "Income Proof Submission";
+                }
+                if(random.Next(0, 2) == 1)
+                {
+                    dependencies[medicalCertificateID] = "Medical Certificate Approval";
+                }
+                if(random.Next(0, 2) == 1)
+                {
+                    dependencies[backgroundVerificationID] = "Background Verification";
+                }
+                if(random.Next(0, 2) == 1)
+                {
+                    dependencies[addressProofID] = "Address Proof Verification";
+                }
+
+                ServiceRequest request = new ServiceRequest
+                    {
+                    ServiceID = Guid.NewGuid(),
+                    ServiceName = $"Service Request {i}",
+                    ServiceDepartment = departments[random.Next(departments.Length)],
+                    RequestStatus = statuses[random.Next(statuses.Length)],
+                    DateOfRequest = DateTime.Now.AddDays(-random.Next(1, 30)),
+                    LocationOfRequest = locations[random.Next(locations.Length)],
+                    Priority = random.Next(1, 5),
+                    Dependendinceies = dependencies
+                };
+
+                Debug.WriteLine(requests.Insert(request));
+                serviceRequests.Add(request);
+            }
+            return serviceRequests;
+
         }
     }
 }
